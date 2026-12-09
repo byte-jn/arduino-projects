@@ -7,7 +7,6 @@
 
 # Python
 __pycache__/
-
 # ===== Sprache: c =====
 build/
 cmake-build-*/
@@ -78,6 +77,11 @@ auth.json
 .aws/
 .ssh/
 .gnupg/
+# Beispiel- und Vorlagedateien ohne echte Werte bleiben erlaubt
+!*.example
+!*.example.*
+!*.sample
+!*.template
 
 # ===== Allgemein: Cache =====
 .cache/
@@ -127,7 +131,6 @@ desktop.ini
 .venv/
 venv/
 env/
-ENV/
 *.egg-info/
 .eggs/
 dist/
