@@ -17,7 +17,7 @@ Im Projekt enthalten:
 
 Nicht enthalten:
 
-- Echtes Doom (braucht mehr Speicher und ein Farbdisplay, liegt über dem Budget, höchstens als Ausblick)
+- Echtes Doom (braucht mehr Speicher und ein Farbdisplay, nach unserem Stand über dem Budget, höchstens als Ausblick)
 - Eigene Platine aus der Fertigung, wir löten auf Lochraster
 - Mehrspieler über das Netz
 
@@ -44,7 +44,7 @@ Die Vernetzung verbindet das Projekt mit LF09: IP-Plan für ESP32, Broker und La
 | Frage | Entscheidung | Begründung |
 | --- | --- | --- |
 | Mikrocontroller | ESP32 | WLAN eingebaut, mehr Speicher als der Uno, günstig |
-| Doom-Spiel | doom-nano statt echtem Doom | Läuft auf kleinem Display, eigener Code bleibt erweiterbar, echtes Doom liegt über dem Budget |
+| Doom-Spiel | doom-nano statt echtem Doom | Läuft auf kleinem Display, eigener Code bleibt erweiterbar, echtes Doom liegt nach unserem Stand über dem Budget |
 | Display | OLED 0,96" 128x64 (SSD1306) | Passt zu doom-nano, billig, nur zwei Leitungen |
 | Kommunikation | MQTT über WLAN | Im Unterricht behandelt, im Team schon genutzt |
 
@@ -74,7 +74,7 @@ Muss (Stufe 1 bis 3):
 Kann (Stufe 4 bis 6):
 
 - doom-nano läuft auf dem ESP32 mit Kippsteuerung.
-- Das Gerät läuft mit Akku, zeigt den Akkustand an und schaltet bei Unterspannung ab.
+- Das Gerät läuft mit Akku, zeigt den Akkustand an und geht bei Unterspannung in den Tiefschlaf.
 - Die Elektronik sitzt in einem gedruckten Gehäuse.
 
 ## Kostenabschätzung
@@ -86,11 +86,11 @@ Erlaubt sind 20 bis 30 Euro pro Team. Preise von Berrybase und Reichelt vom 14.1
 | Stufe 1 (ESP32, Display, Taster, Breadboard, Kabel) | 17,57 Euro |
 | Stufe 2 (Lage-Sensor, Vibrationsmotor, Summer, Kleinteile) | 8,47 Euro |
 | Stufe 3 und 4 | keine neuen Teile |
-| Stufe 5a (Akku, Laden, Step-up, Schalter) | 12,75 Euro |
+| Stufe 5a (Akku, Laden, Step-up, Schalter, Widerstände) | 12,75 Euro |
 | Stufe 5b (Lochrasterplatine) | 1,32 Euro |
 | Alles | 40,11 Euro |
 
-Dazu kommt Versand: bei zwei Shops etwa 10,90 Euro (nicht geprüft). Selbst Stufe 1 und 2 ohne Breadboard und Kabel kosten mit Versand etwa 33,64 Euro. Unter 30 Euro bleiben wir nur, wenn wir vorhandene Teile der Schule und von Alex nutzen und nur bestellen, was fehlt. Was danach noch fehlt, betrifft Stufe 5a und wird notfalls später bestellt oder durch eine USB-Powerbank ersetzt. Ob Versand und Filament zu den 30 Euro zählen, klären wir mit A. Franz.
+Alle Summen enthalten den MPU-6050 (3,25 Euro), der zurzeit nicht lieferbar ist. Dazu kommt Versand: bei zwei Shops etwa 10,90 Euro (nicht geprüft). Selbst Stufe 1 und 2 ohne Breadboard und Kabel kosten mit Versand etwa 33,64 Euro. Unter 30 Euro bleiben wir nur, wenn wir vorhandene Teile der Schule und von Alex nutzen und nur bestellen, was fehlt. Was danach noch fehlt, betrifft Stufe 5a und wird notfalls später bestellt oder durch eine USB-Powerbank ersetzt. Ob Versand und Filament zu den 30 Euro zählen, klären wir mit A. Franz.
 
 ## Zeitplan
 
@@ -124,9 +124,9 @@ Dokumentation und Tests machen alle.
 
 - Arduino IDE 2 mit ESP32-Boardpaket, Bibliotheken für Display, MPU-6050 und MQTT
 - Mosquitto und Node-RED auf einem Laptop
-- Tinkercad oder Fusion 360 für das Gehäuse, 3D-Drucker
+- Tinkercad oder Fusion 360 für das Gehäuse, 3D-Drucker (Schule oder Kontakt von Alex, noch zu klären)
 - Git für Quelltexte und Versionen
-- Multimeter und Lötkolben der Schule
+- Multimeter und Lötkolben (Schule, noch zu klären)
 
 ## Qualitätssicherung
 
@@ -136,9 +136,9 @@ Nach jeder Stufe testen wir die zugehörigen Testfälle aus dem Projektplan (z. 
 
 | Risiko | Gegenmaßnahme |
 | --- | --- |
-| MPU-6050 zurzeit nicht lieferbar | Schulbestand fragen, Lieferbarkeit am Bestelltag prüfen, sonst Ersatzsensor |
+| MPU-6050 zurzeit nicht lieferbar | Schulbestand und Alex fragen, Lieferbarkeit am Bestelltag prüfen. Ersatz in den Shops nur für 19,90 Euro, notfalls Joystick |
 | Port von doom-nano gelingt nicht | Erst Stufe 4, Projekt ist vorher vollständig |
 | Budget reicht nicht | Vorhandene Teile nutzen, Stufe 5a notfalls später |
-| Akku ohne Schutzschaltung | Nur Akku mit nachgewiesener Schutzschaltung, Abschaltung in Software |
+| Akku ohne Schutzschaltung | Nur Akku mit nachgewiesener Schutzschaltung bestellen |
 | Schul-WLAN blockiert MQTT | Eigener Hotspot, Broker auf dem Laptop |
 | Kein 3D-Drucker | Kontakt von Alex, sonst einfache Box |

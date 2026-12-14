@@ -43,7 +43,7 @@ flowchart LR
   subgraph Handheld
     GYRO[MPU-6050<br>Neigung] -->|I2C| ESP[ESP32]
     BTN[6 Taster] -->|GPIO| ESP
-    AKKU[LiPo-Akku<br>mit Schutzschaltung] --> LADE[Lademodul] --> SW[Schalter] --> BOOST[Step-up 5 V] -->|Schottky-Diode| ESP
+    AKKU[LiPo-Akku<br>Schutz klären] --> LADE[Lademodul] --> SW[Schalter] --> BOOST[Step-up 5 V] -->|Schottky-Diode| ESP
     AKKU -->|Spannungsteiler, ADC1| ESP
     ESP -->|I2C| OLED[OLED 128x64]
     ESP -->|GPIO, Transistor| VIB[Vibrationsmotor<br>an 3,3 V]
@@ -61,7 +61,7 @@ Display, MPU-6050 und Vibrationsmotor hängen am 3,3-V-Pin des Boards.
 | Frage | Entscheidung | Begründung |
 | --- | --- | --- |
 | Welcher Mikrocontroller? | ESP32 | WLAN eingebaut, mehr Speicher und Takt als der Uno, günstig. Der Uno reicht für doom-nano kaum (99 % Programmspeicher) und hat kein WLAN. |
-| Welches Doom? | doom-nano (Variante A) | Läuft auf kleinem Display, eigener Code bleibt einfach erweiterbar. Echtes Doom (Variante B) braucht ESP32-S3 und Farbdisplay und liegt über dem Budget. |
+| Welches Doom? | doom-nano (Variante A) | Läuft auf kleinem Display, eigener Code bleibt einfach erweiterbar. Echtes Doom (Variante B) läuft im bekannten Beispiel auf einem ESP32-S3 mit Farbdisplay. Nach unserem Stand liegt das über dem Budget (Preise nicht recherchiert). |
 | Welches Display? | OLED 0,96" 128x64 mit SSD1306 | Passt zu doom-nano, billig, nur zwei Leitungen (I2C). |
 | Welche Kommunikation? | MQTT über WLAN | Im Unterricht behandelt, im Team schon genutzt (Laptop-Kühlung), leichtgewichtig. |
 
@@ -92,7 +92,7 @@ Nach jeder Stufe gibt es ein lauffähiges Gerät, das man vorzeigen kann. Stufe 
 | 4. Doom | doom-nano auf den ESP32 portieren, Kippsteuerung anbinden | Zweites Spiel im Doom-Stil | keine |
 | 5a. Strom | Akku, Lademodul, Step-up, Schalter, Akkumessung, auf dem Breadboard | Gerät läuft ohne USB-Kabel | Akku, Lademodul, Step-up, Schalter, Schottky-Diode, Elko, Widerstände, Kondensator |
 | 5b. Gehäuse | Lochrasterplatine löten, Gehäuse konstruieren und drucken | Fertiges Handheld | Lochrasterplatine, Filament |
-| 6. Optional | Echtes Doom mit Retro-Go auf einem ESP32-S3 | Ausblick, nur wenn Zeit bleibt | ESP32-S3, Farbdisplay (nicht im Budget) |
+| 6. Optional | Echtes Doom mit Retro-Go auf einem ESP32-S3 | Ausblick, nur wenn Zeit bleibt | ESP32-S3, Farbdisplay (nach unserem Stand nicht im Budget, Preise nicht recherchiert) |
 
 Begründung der Reihenfolge:
 
@@ -110,7 +110,7 @@ Gleiche Bezeichnungen wie in der [Kostenabschätzung](#kostenabschätzung). Vor 
 | Anzahl | Teil | Typ | Stufe | Zweck | Hinweis |
 | --- | --- | --- | --- | --- | --- |
 | 1 | ESP32-Board | ESP32 NodeMCU (ESP-WROOM-32, 38 Pin) | 1 | Rechner mit WLAN | Stiftleisten nicht eingelötet. Breit: auf einem 830er Breadboard bleibt meist nur eine freie Lochreihe |
-| 2 | Stiftleiste | 1x19, Raster 2,54 mm | 1 | ESP32 aufs Breadboard | Nur nötig, wenn beim Board keine dabei sind |
+| 2 | Stiftleiste | 1x19, Raster 2,54 mm | 1 | ESP32 aufs Breadboard | Nötig, das Board kommt ohne eingelötete Leisten |
 | 1 | OLED 0,96" SSD1306 I2C | DEBO OLED2 0.96 | 1 | Spielbild | SSD1306, nicht SSD1315 oder SH1106 |
 | 6 | Taster 6x6 mm | Kurzhubtaster | 1 | Steuerkreuz, A, B | |
 | 1 | Breadboard 830 | | 1 | Prototyp | Für Taster zweites Breadboard oder Lochraster, falls vorhanden |
@@ -124,14 +124,15 @@ Gleiche Bezeichnungen wie in der [Kostenabschätzung](#kostenabschätzung). Vor 
 | 1 | Summer passiv | DEBO BUZZER P1 | 2 | Ton | Bauart im Shop nicht angegeben, Stromaufnahme prüfen |
 | 1 | LiPo-Akku 3,7 V | mit Schutzschaltung, 900 bis 1200 mAh | 5a | Mobile Versorgung | Nur mit nachgewiesener Schutzschaltung bestellen |
 | 1 | Lademodul | Ladeplatine TC4056A, USB-C | 5a | Akku laden | Kein Schutzbaustein (DW01) angegeben |
-| 1 | Step-up 5 V | DEBO DCDC BOOST, fest 5 V | 5a | ESP32 über 5-V-Pin versorgen | Bis 600 mA, Strom im Prototyp messen |
+| 1 | Step-up 5 V | DEBO DCDC BOOST, fest 5 V | 5a | ESP32 über 5-V-Pin versorgen | 500 bis 600 mA laut Reichelt, Strom im Prototyp messen |
 | 1 | Schottky-Diode | 1N5819 | 5a | Rückspeisung verhindern | Zwischen Step-up und 5-V-Pin |
 | 1 | Elko | 220 bis 470 µF, mindestens 10 V | 5a | Puffer für WLAN-Spitzen | Am 5-V-Pin |
 | 1 | Schiebeschalter | Printmontage | 5a | Ein/Aus | |
 | 2 | Widerstand 100 kOhm | Metallschicht | 5a | Spannungsteiler Akkumessung | |
 | 1 | Kondensator 100 nF | Keramik | 5a | ADC-Eingang glätten | Parallel zum unteren Widerstand |
+| 1 | JST-Stecker | passend zum Akku | 5a | Akku anschließen | |
 | 1 | Lochrasterplatine | 50x100 mm | 5b | Fester Aufbau | |
-| - | Kleinteile | Schrauben, Kabel, Schrumpfschlauch, JST-Stecker für den Akku | 5b | Gehäuse und Verdrahtung | |
+| - | Kleinteile | Schrauben, Kabel, Schrumpfschlauch | 5b | Gehäuse und Verdrahtung | |
 | - | Filament | PLA | 5b | Gehäuse | 3D-Drucker in der Schule klären |
 
 ## Kostenabschätzung
@@ -158,9 +159,11 @@ Preise von Berrybase und Reichelt, abgerufen am 14.12.2026, brutto inklusive Meh
 | Widerstand 100 kOhm | 5a | Berrybase | [Metallschicht 100 kOhm](https://www.berrybase.de/metallschichtwiderstand-100-0-kohm-1-4w-1-0207-axial-durchsteckmontage) | 2 | 0,05 | 0,10 | Seite |
 | Lochrasterplatine | 5b | Reichelt | [H25PR050, 50x100 mm](https://www.reichelt.de/de/de/shop/produkt/lochrasterplatine_hartpapier_50x100mm-8268) | 1 | 1,32 | 1,32 | Liste |
 
-Ohne Preis, weil noch nicht recherchiert: Stiftleisten, Widerstand 10 kOhm, Schottky-Diode 1N5819, Elko, Kondensator 100 nF, JST-Stecker, Filament. Das sind Kleinteile, zuerst im Schulbestand suchen.
+Ohne Preis, weil noch nicht recherchiert: Stiftleisten, Widerstand 10 kOhm, Schottky-Diode 1N5819, Elko, Kondensator 100 nF, JST-Stecker, Schrauben, Kabel, Schrumpfschlauch, Filament. Das sind Kleinteile, zuerst im Schulbestand suchen.
 
-Summen ohne Versand:
+Akku: Der eingerechnete Reichelt-Akku erfüllt die Bedingung "nur mit nachgewiesener Schutzschaltung" bisher nicht, sein Preis gilt nur, wenn der Schutz nachgewiesen wird. Alternative: Berrybase [LP-503562](https://www.berrybase.de/lp-503562-lithium-polymer-lipo-akku-3-7v-1200mah-mit-2-pin-jst-stecker), 1200 mAh, mit Schutzelektronik, 5,50 Euro, am 14.12.2026 nicht lieferbar. Lieferbarkeit am Bestelltag prüfen.
+
+Summen ohne Versand. Alle Summen enthalten den MPU-6050 mit 3,25 Euro, der zurzeit nicht lieferbar ist:
 
 | Umfang | Summe |
 | --- | --- |
@@ -182,7 +185,7 @@ Versand (beides nicht auf der Shopseite geprüft): Reichelt ab 5,95 Euro, Berryb
 
 Folgerungen:
 
-- Keine Variante bleibt unter 30 Euro, wenn wir alles kaufen. Es passt nur, wenn die Schule oder Alex Teile stellt. Am meisten bringen das ESP32-Board (6,80 Euro), der Akku (8,75 Euro) und der MPU-6050, der zurzeit ohnehin nicht lieferbar ist.
+- Keine Variante bleibt unter 30 Euro, wenn wir alles kaufen. Es passt nur, wenn die Schule oder Alex Teile stellt. Am meisten sparen wir, wenn sie Akku (8,75 Euro), OLED (6,99 Euro), ESP32-Board (6,80 Euro) oder Vibrationsmotor (3,50 Euro) stellen. Den MPU-6050 (3,25 Euro) gibt es zurzeit nicht zu kaufen.
 - Bei A. Franz klären: Zählen Versand und Filament zu den 30 Euro? Bündelt die Schule die Bestellungen der Teams? Darf Stufe 5a später nachbestellt werden?
 - Stufe 3 und 4 brauchen keine neuen Teile. Mosquitto und Node-RED laufen auf einem Laptop.
 
@@ -192,25 +195,25 @@ Die Spalte "Vorhanden" füllen wir aus, sobald wir Schule und Alex gefragt haben
 
 | Teil | Stufe | Vorhanden (Schule, Alex)? | Bestellen? |
 | --- | --- | --- | --- |
-| ESP32-Board | 1 | klären | wenn nicht vorhanden |
+| ESP32-Board, Stiftleisten | 1 | klären | wenn nicht vorhanden |
 | OLED 0,96" SSD1306 I2C | 1 | klären | ja, wenn nicht vorhanden |
 | Taster 6x6 mm, Breadboard, Jumperkabel | 1 | klären | nur, was fehlt |
 | MPU-6050 | 2 | klären | Lieferbarkeit am Bestelltag prüfen, sonst Ersatz (siehe Risiken) |
-| Vibrationsmotor, Transistor, Dioden, Widerstände, Kondensatoren | 2, 5a | klären | nur, was fehlt |
+| Vibrationsmotor, Transistor, Dioden, Widerstände, Kondensatoren, JST-Stecker | 2, 5a | klären | nur, was fehlt |
 | Summer passiv | 2 | klären | ja, wenn nicht vorhanden |
 | LiPo-Akku mit Schutzschaltung | 5a | klären | nur mit nachgewiesener Schutzschaltung, notfalls später |
 | Lademodul, Step-up, Schalter | 5a | klären | ja, wenn das Budget reicht |
-| Lochrasterplatine, Filament | 5b | klären | nur, was fehlt |
+| Lochrasterplatine, Schrauben, Schrumpfschlauch, Filament | 5b | klären | nur, was fehlt |
 
 ## Pinbelegung
 
-Die genaue Belegung legen wir nach dem Kauf anhand des Pinouts des Boards fest. Das NodeMCU-Board mit 38 Pins hat dieselben GPIO-Nummern wie das ESP32-DevKitC. Regeln für den ESP32:
+Die genaue Belegung legen wir nach dem Kauf anhand des Pinouts des Boards fest. Das NodeMCU-Board mit 38 Pins hat nach unserer Erfahrung dieselben GPIO-Nummern wie das ESP32-DevKitC, am Board prüfen. Regeln für den ESP32:
 
 - Akkumessung nur an einem ADC1-Pin (GPIO 32 bis 39). ADC2 ist belegt, solange WLAN läuft.
 - GPIO 34 bis 39 sind nur Eingänge. Gut für die Akkumessung, für Taster nur mit externem Pull-up-Widerstand.
 - GPIO 6 bis 11 hängen am Flash-Speicher und bleiben frei.
 - Strapping-Pins (GPIO 0, 2, 5, 12, 15) beeinflussen den Start und bleiben frei. Die Liste stammt aus der Erfahrung, im Datenblatt (Abschnitt Strapping Pins) prüfen.
-- GPIO 14 gibt beim Start kurz ein Signal aus. Als Taster-Eingang ist das harmlos.
+- GPIO 14 gibt beim Start kurz ein Signal aus (Erfahrungswert, am Board prüfen). Als Taster-Eingang ist das harmlos.
 - I2C für Display und MPU-6050 gemeinsam. Die Adressen sind meist 0x3C (Display, manchmal 0x3D) und 0x68 (MPU-6050, 0x69 wenn AD0 auf High), mit einem I2C-Scanner prüfen.
 
 Vorschlag zum Start (am Board prüfen):
@@ -230,10 +233,10 @@ Motortreiber: GPIO 13 über 1 kOhm an die Basis des BC337, 10 kOhm von der Basis
 
 Kette: Akku mit Schutzschaltung -> Lademodul -> Schalter -> Step-up 5 V -> Schottky-Diode 1N5819 -> 5-V-Pin des ESP32. Display, MPU-6050 und Vibrationsmotor hängen am 3,3-V-Pin des Boards.
 
-- Schutz: Das Lademodul hat laut Shop keinen Schutzbaustein (DW01). Schutz vor Tiefentladung und Kurzschluss gibt es nur, wenn der Akku eine eigene Schutzschaltung hat. Deshalb nur Akkus mit nachgewiesener Schutzschaltung (Datenblatt oder Auskunft des Shops). Zusätzlich schaltet die Software das Gerät unter etwa 3,3 V ab.
+- Schutz: Beim Lademodul ist kein Schutzbaustein (DW01) angegeben. Schutz vor Tiefentladung und Kurzschluss gibt es sicher nur, wenn der Akku eine eigene Schutzschaltung hat. Deshalb nur Akkus mit nachgewiesener Schutzschaltung (Datenblatt oder Auskunft des Shops). Zusätzlich geht der ESP32 unter etwa 3,3 V in den Tiefschlaf. Das senkt den Verbrauch, ersetzt aber keinen Akkuschutz, weil der Step-up weiter am Akku hängt.
 - Laden: Beim Laden das Gerät ausschalten. Hängt die Last am Akku, erkennt das Lademodul das Ladeende nicht sauber. Das Modul lädt mit 1 A, das ist für einen Akku mit 900 mAh etwas mehr als 1 C. Erlaubten Ladestrom im Datenblatt des Akkus prüfen. Beim TP4056 gilt I = 1200 V / R_PROG (1,2 kOhm ergibt 1 A, 2 kOhm etwa 600 mA), beim TC4056A im Datenblatt prüfen.
-- Strom: Der Step-up liefert bis 600 mA. Schätzung (nicht gemessen): ESP32 mit WLAN kurzzeitig 300 bis 500 mA, Motor 150 mA, OLED etwa 20 mA. Das ist knapp. Deshalb Elko 220 bis 470 µF am 5-V-Pin, Strom im Prototyp messen und WLAN nur kurz zum Senden nutzen.
-- Rückspeisung: Die Schottky-Diode verhindert, dass Step-up und USB des ESP32 sich gegenseitig speisen. Zum Programmieren trotzdem den Schalter auf Aus.
+- Strom: Der Step-up liefert laut Reichelt 500 bis 600 mA. Schätzung (nicht gemessen): ESP32 mit WLAN kurzzeitig 300 bis 500 mA, Motor 150 mA, OLED etwa 20 mA. Das ist knapp. Deshalb Elko 220 bis 470 µF am 5-V-Pin, Strom im Prototyp messen und WLAN nur kurz zum Senden nutzen.
+- Rückspeisung: Die Schottky-Diode verhindert, dass Step-up und USB des ESP32 sich gegenseitig speisen. Sie senkt die Spannung am 5-V-Pin um etwa 0,3 bis 0,5 V (Erfahrungswert), deshalb die Spannung dort messen. Zum Programmieren trotzdem den Schalter auf Aus.
 - Akkumessung: Die Akkuspannung liegt zwischen etwa 3,0 und 4,2 V. Der Spannungsteiler 100 kOhm / 100 kOhm halbiert sie auf höchstens 2,1 V. 100 nF parallel zum unteren Widerstand, weil der ADC des ESP32 sonst an der hochohmigen Quelle zu niedrige und schwankende Werte liefert. Beim Laden liegt die Spannung höher, die Prozentanzeige gilt nur ohne Ladevorgang.
 - Abgleich mit der Aufgabe "Stromversorgung" aus dem Unterricht (Unterlagen LF07).
 
@@ -263,7 +266,7 @@ Versionen aller Werkzeuge und Bibliotheken notieren, die Aufgabe verlangt sie im
 | `secrets.h` | WLAN-Zugang und Broker-Adresse, nicht in Git und Doku |
 | `input.cpp/.h` | Taster entprellen, Neigung lesen, glätten, kalibrieren |
 | `feedback.cpp/.h` | Vibrationsmuster und Töne |
-| `power.cpp/.h` | Akkuspannung messen, umrechnen, bei Unterspannung abschalten |
+| `power.cpp/.h` | Akkuspannung messen, umrechnen, bei Unterspannung Tiefschlaf |
 | `net.cpp/.h` | WLAN, MQTT, Puffer bei fehlender Verbindung |
 | `menu.cpp/.h` | Spielauswahl, Highscores, Kalibrierung |
 | `game_doom.cpp/.h` | Port von doom-nano |
@@ -315,7 +318,7 @@ Versionen aller Werkzeuge und Bibliotheken notieren, die Aufgabe verlangt sie im
 
 - Spannung am ADC1-Pin messen, mehrere Messungen mitteln, mit dem Teilerverhältnis zurückrechnen.
 - Mit einem Multimeter vergleichen und eine Korrekturtabelle anlegen (Kalibrierung wie in der Aufgabe "Arduino und Sensoren").
-- Anzeige im Menü in Prozent, Warnung unter etwa 3,4 V, Abschalten unter etwa 3,3 V.
+- Anzeige im Menü in Prozent, Warnung unter etwa 3,4 V, Tiefschlaf unter etwa 3,3 V.
 
 ### Vernetzung
 
@@ -382,34 +385,35 @@ Verantwortliche sind ein Vorschlag, das Team legt sie fest. Die Wochen sind ein 
 
 ## Tests
 
-| Test | Erwartung |
-| --- | --- |
-| I2C-Scanner | Display und MPU-6050 werden gefunden |
-| Taster | Jeder Druck wird genau einmal erkannt |
-| Kippen | Figur bewegt sich in die richtige Richtung, steht in Ruhelage still |
-| Vibration, Ton | Muster wie in der Tabelle, Motor zuckt beim Start nicht |
-| Stromaufnahme | Gemessener Spitzenstrom am 5-V-Pin unter 600 mA |
-| Akkumessung | Abweichung zum Multimeter unter 0,1 V |
-| Unterspannung | Gerät schaltet unter etwa 3,3 V ab |
-| WLAN weg | Spiel läuft weiter, Ergebnisse werden später gesendet |
-| MQTT | Ergebnis erscheint im Dashboard mit Zeitstempel |
-| Akkubetrieb | Laufzeit messen und dokumentieren |
-| Laden | Akku lädt über USB bei ausgeschaltetem Gerät, das Lademodul zeigt das Ladeende an |
+| Stufe | Test | Erwartung |
+| --- | --- | --- |
+| 1 | I2C-Scanner | Display und MPU-6050 werden gefunden |
+| 1 | Taster | Jeder Druck wird genau einmal erkannt |
+| 2 | Kippen | Figur bewegt sich in die richtige Richtung, steht in Ruhelage still |
+| 2 | Vibration, Ton | Muster wie in der Tabelle, Motor zuckt beim Start nicht |
+| 3 | WLAN weg | Spiel läuft weiter, Ergebnisse werden später gesendet |
+| 3 | MQTT | Ergebnis erscheint im Dashboard mit Zeitstempel |
+| 4 | doom-nano | Läuft flüssig, Steuerung durch Kippen und Feuer-Taster |
+| 5a | Stromaufnahme | Spitzenstrom am 5-V-Pin unter 500 mA, Spannung dort mindestens 4,5 V (Richtwert) |
+| 5a | Akkumessung | Abweichung zum Multimeter unter 0,1 V |
+| 5a | Unterspannung | ESP32 geht unter etwa 3,3 V in den Tiefschlaf |
+| 5a | Akkubetrieb | Laufzeit messen und dokumentieren |
+| 5a | Laden | Akku lädt über USB bei ausgeschaltetem Gerät, Ladeende an der Lade-LED, falls das Modul eine hat |
 
 ## Risiken
 
 | Risiko | Folge | Gegenmaßnahme |
 | --- | --- | --- |
 | A. Franz akzeptiert kein Spiel | Projekt muss neu geplant werden | AP 0 zuerst, CPS-Teile betonen |
-| MPU-6050 nicht lieferbar | Keine Kippsteuerung, Stufe 2 fehlt der Sensor | Schulbestand und Alex fragen, Lieferbarkeit am Bestelltag prüfen. Ersatz: anderer Beschleunigungssensor aus den beiden Shops oder ein Analog-Joystick als Sensor, Kippen dann als Ausbau (Ersatzteile noch nicht recherchiert) |
+| MPU-6050 nicht lieferbar | Keine Kippsteuerung, Stufe 2 fehlt der Sensor | Schulbestand und Alex fragen, Lieferbarkeit am Bestelltag prüfen. Nach Recherche vom 14.12.2026 gibt es in den beiden Shops nur ein Makeblock-Modul für 19,90 Euro, zu teuer. Notfalls Analog-Joystick als Sensor, Kippen dann als Ausbau (nicht recherchiert) |
 | Port von doom-nano dauert zu lange | Zeitverzug | Doom ist erst Stufe 4, das Projekt ist nach Stufe 3 schon vollständig |
-| Zeit im Halbjahr wird knapp | Gerät nicht fertig | Ausbaustufen: Nach jeder Stufe gibt es ein vorzeigbares Ergebnis, spätere Stufen fallen notfalls weg. Stufe 3 und 5a laufen parallel |
+| Zeit im Halbjahr wird knapp | Gerät nicht fertig | Ausbaustufen: Nach jeder Stufe gibt es ein vorzeigbares Ergebnis, spätere Stufen fallen notfalls weg. Stufe 3 läuft parallel zu Stufe 1 und 2, Stufe 5a parallel zu Stufe 4 |
 | Bestellliste kommt zu spät | Teile fehlen zu Beginn des 2. Halbjahres | Bestellung vor Weihnachten, unabhängig vom doom-nano-Test |
 | Lizenz von doom-nano unklar | Probleme beim Veröffentlichen des Quelltexts | Nur für die Schule nutzen, im Softwarearchiv auf das Original verweisen, eigene Änderungen getrennt halten, evtl. Autor fragen |
 | Schul-WLAN blockiert MQTT | Kein Dashboard in der Präsentation | Eigener Hotspot, Broker auf Laptop |
 | Budget von 30 Euro reicht nicht | Teile fehlen | Bestellvorschlag: vorhandene Teile nutzen, nur Fehlendes bestellen, Stufe 5a notfalls später oder ohne Akku (Betrieb über USB-Powerbank) |
-| Akku ohne Schutzschaltung | Tiefentladung, Kurzschluss, Brandgefahr | Nur Akku mit nachgewiesener Schutzschaltung, Abschaltung in Software, Polarität prüfen, erst über USB testen |
-| Step-up zu schwach | ESP32 startet neu, wenn WLAN sendet | Elko am 5-V-Pin, Strom messen, WLAN nur kurz nutzen |
+| Akku ohne Schutzschaltung | Tiefentladung, Kurzschluss, Brandgefahr | Nur Akku mit nachgewiesener Schutzschaltung, Polarität prüfen, erst über USB testen. Der Tiefschlaf in Software ersetzt den Schutz nicht |
+| Step-up zu schwach | ESP32 startet neu, wenn WLAN sendet | Elko am 5-V-Pin, Strom und Spannung messen, WLAN nur kurz nutzen |
 | Kein 3D-Drucker | Kein Gehäuse | Kontakt von Alex, sonst Gehäuse aus Holz oder Kunststoffbox |
 
 ## Offene Fragen
