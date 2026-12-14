@@ -11,6 +11,7 @@
 | [LaptopKuehlung_Sensor](LaptopKuehlung_Sensor/LaptopKuehlung_Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
 | [LaptopKuehlung_Luefter](LaptopKuehlung_Luefter/LaptopKuehlung_Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
 | [LaptopKuehlung_Bridge](LaptopKuehlung_Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
+| [Handheld](Handheld/README.md) | ESP32 | Projektarbeit LF07 (in Planung): Handheld-Spielkonsole mit Kippsteuerung, Vibration, Akkumessung und Highscores per MQTT. Vorschläge in [Projektvorschlaege.md](Handheld/Projektvorschlaege.md). |
 
 ## Dependencies
 
