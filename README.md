@@ -15,6 +15,8 @@
 
 ## Dependencies
 
+Der [Handheld](Handheld/README.md) braucht eigene Abhängigkeiten (ESP32-Boardpaket, Bibliotheken für Display, MPU-6050 und MQTT). Sie stehen in seinem README.
+
 ### Board-Core
 
 | Core | Version | Für | Installation |

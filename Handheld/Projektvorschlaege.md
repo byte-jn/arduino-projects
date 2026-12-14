@@ -2,6 +2,8 @@
 
 Stand: 09.12.2026. Ausgangsidee: Doom auf dem Arduino.
 
+Hinweis: Diese Datei ist der Stand vom 09.12.2026. Der "Plan für Vorschlag 5" (Arduino Uno mit PC-Gateway) ist überholt. Der aktuelle Plan (ESP32-Handheld) steht in [README.md](README.md).
+
 ## Anforderungen aus der Aufgabe
 
 Grundlage: Aufgabenblatt "Erstellen einer Projektdokumentation" (A. Franz, 03.12.2026) und Beispielprojekt Gewächshaus, beides Unterlagen LF07.

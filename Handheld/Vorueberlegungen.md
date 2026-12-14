@@ -23,7 +23,7 @@ Nicht enthalten:
 
 ## Ausgangssituation
 
-Aus dem Unterricht kennen wir Arduino, Sensoren mit Glättung und Kalibrierung sowie MQTT. Im Team gibt es schon ein Projekt mit MQTT-Broker (Laptop-Kühlung in diesem Repository). Alex bringt ein Arduino-Board und Kabel mit.
+Aus dem Unterricht kennen wir Arduino, Sensoren mit Glättung und Kalibrierung sowie MQTT. Im Team gibt es schon ein Projekt mit MQTT-Broker (Laptop-Kühlung in diesem Repository). Alex hat angeboten, ein Arduino-Board und Kabel mitzubringen. Welches Board das ist und ob es für das Projekt passt, klären wir noch.
 
 ## Projektziel
 
@@ -37,7 +37,16 @@ Ein funktionsfähiges Handheld, das alle Teile eines cyberphysischen Systems zei
 | Kommunikation | WLAN und MQTT |
 | Vernetztes System | Broker und Dashboard |
 
-Die Vernetzung (WLAN, IP-Adressen, Broker, Hotspot) verbindet das Projekt mit LF09.
+Die Vernetzung verbindet das Projekt mit LF09: IP-Plan für ESP32, Broker und Laptop, MQTT über Port 1883, Vergleich Schul-WLAN gegen eigenen Hotspot.
+
+## Entscheidungen
+
+| Frage | Entscheidung | Begründung |
+| --- | --- | --- |
+| Mikrocontroller | ESP32 | WLAN eingebaut, mehr Speicher als der Uno, günstig |
+| Doom-Spiel | doom-nano statt echtem Doom | Läuft auf kleinem Display, eigener Code bleibt erweiterbar, echtes Doom liegt über dem Budget |
+| Display | OLED 0,96" 128x64 (SSD1306) | Passt zu doom-nano, billig, nur zwei Leitungen |
+| Kommunikation | MQTT über WLAN | Im Unterricht behandelt, im Team schon genutzt |
 
 ## Ausbaustufen
 
@@ -47,30 +56,57 @@ Die Vernetzung (WLAN, IP-Adressen, Broker, Hotspot) verbindet das Projekt mit LF
 | 2. CPS-Kern | Kippsteuerung mit MPU-6050, Vibration, Ton | Steuerung durch Kippen, Rückmeldung |
 | 3. Vernetzung | WLAN, MQTT, Dashboard | Highscores und Status im Dashboard |
 | 4. Doom | Port von doom-nano auf den ESP32 | Zweites Spiel im Doom-Stil |
-| 5. Mobil | Akku, Ladeschaltung, Platine, Gehäuse | Handheld ohne Kabel |
+| 5a. Strom | Akku, Ladeschaltung, Akkumessung | Gerät läuft ohne Kabel |
+| 5b. Gehäuse | Lochrasterplatine, Gehäuse aus dem 3D-Drucker | Fertiges Handheld |
 | 6. Optional | Echtes Doom auf einem ESP32-S3 | Ausblick |
 
-Reihenfolge: Jede Stufe baut auf der vorigen auf und endet mit einem vorzeigbaren Gerät. Nach Stufe 3 ist die Aufgabe vollständig erfüllt. Das größte Risiko (Port von doom-nano) liegt bewusst in Stufe 4, das Gehäuse in Stufe 5, weil es erst geplant werden kann, wenn die Schaltung feststeht.
+Reihenfolge: Jede Stufe baut auf der vorigen auf und endet mit einem vorzeigbaren Gerät. Nach Stufe 3 ist die Aufgabe vollständig erfüllt. Das größte Risiko (Port von doom-nano) liegt bewusst in Stufe 4. Stufe 3 beginnt schon parallel zu Stufe 1 und 2, Stufe 5a parallel zu Stufe 4, damit alle drei im Team gleichzeitig arbeiten können. Das Gehäuse kommt zum Schluss, weil es erst geplant werden kann, wenn die Schaltung feststeht.
+
+## Abnahmekriterien
+
+Muss (Stufe 1 bis 3):
+
+- Das Labyrinth-Spiel läuft auf dem Display und lässt sich über Taster und durch Kippen steuern.
+- Die Kippsteuerung ist geglättet und im Menü kalibrierbar.
+- Der Vibrationsmotor gibt bei Treffern und Spielende Rückmeldung.
+- Punktzahlen kommen per MQTT im Dashboard an.
+
+Kann (Stufe 4 bis 6):
+
+- doom-nano läuft auf dem ESP32 mit Kippsteuerung.
+- Das Gerät läuft mit Akku, zeigt den Akkustand an und schaltet bei Unterspannung ab.
+- Die Elektronik sitzt in einem gedruckten Gehäuse.
 
 ## Kostenabschätzung
 
-Erlaubt sind 20 bis 30 Euro pro Team. Preise von Berrybase und Reichelt vom 14.12.2026, ohne Versand, Einzelpositionen im [Projektplan](README.md#kostenabschätzung):
+Erlaubt sind 20 bis 30 Euro pro Team. Preise von Berrybase und Reichelt vom 14.12.2026, Einzelpositionen im [Projektplan](README.md#kostenabschätzung):
 
-| Umfang | Summe |
+| Umfang | Summe ohne Versand |
 | --- | --- |
 | Stufe 1 (ESP32, Display, Taster, Breadboard, Kabel) | 17,57 Euro |
 | Stufe 2 (Lage-Sensor, Vibrationsmotor, Summer, Kleinteile) | 8,47 Euro |
 | Stufe 3 und 4 | keine neuen Teile |
-| Stufe 5 (Akku, Laden, Step-up, Schalter, Platine) | 14,07 Euro |
+| Stufe 5a (Akku, Laden, Step-up, Schalter) | 12,75 Euro |
+| Stufe 5b (Lochrasterplatine) | 1,32 Euro |
 | Alles | 40,11 Euro |
 
-Damit wir unter 30 Euro bleiben, nutzen wir vorhandene Teile der Schule und von Alex (z. B. Breadboard, Kabel, Widerstände, Taster) und bestellen nur, was fehlt. Was dann noch fehlt, betrifft Stufe 5 und wird notfalls weggelassen oder vereinfacht.
+Dazu kommt Versand: bei zwei Shops etwa 10,90 Euro (nicht geprüft). Selbst Stufe 1 und 2 ohne Breadboard und Kabel kosten mit Versand etwa 33,64 Euro. Unter 30 Euro bleiben wir nur, wenn wir vorhandene Teile der Schule und von Alex nutzen und nur bestellen, was fehlt. Was danach noch fehlt, betrifft Stufe 5a und wird notfalls später bestellt oder durch eine USB-Powerbank ersetzt. Ob Versand und Filament zu den 30 Euro zählen, klären wir mit A. Franz.
 
-## Umfang und Zeit
+## Zeitplan
 
-- Halbjahresprojekt im 2. Halbjahr.
-- Stufe 1 bis 3 sind der Pflichtteil, Stufe 4 und 5 der Ausbau. Wird die Zeit knapp, fallen spätere Stufen weg, ohne dass das Projekt unvollständig ist.
-- Vor Weihnachten: Vorüberlegungen und Bestellliste. Danach je Stufe ein Abschnitt im Projekttagebuch.
+Entwurf mit der Annahme von etwa 16 Projektwochen im 2. Halbjahr, wird an die echten Termine angepasst:
+
+| Zeit | Arbeit |
+| --- | --- |
+| vor Weihnachten | Vorüberlegungen, Bestellliste |
+| Woche 1 bis 3 | Stufe 1 |
+| Woche 2 bis 6 | Stufe 3, parallel |
+| Woche 4 bis 6 | Stufe 2 |
+| Woche 7 bis 10 | Stufe 4 |
+| Woche 7 bis 9 | Stufe 5a, parallel |
+| ab Woche 5 Probedruck, Woche 10 bis 13 | Stufe 5b |
+| Woche 14 bis 15 | Tests, Fehler beheben |
+| Woche 16 | Dokumentation abschließen, Präsentation |
 
 ## Team und Rollen
 
@@ -80,15 +116,29 @@ Vorschlag, wird im Team festgelegt:
 | --- | --- |
 | Jannis | Spiele, Eingabe, doom-nano-Port |
 | Alex | Hardware-Aufbau, Stromversorgung, Gehäuse |
-| Max | Bestellung, Vernetzung, Dashboard |
+| Max | Bestellung, Vernetzung, Dashboard, Gehäuse |
 
 Dokumentation und Tests machen alle.
+
+## Hilfsmittel
+
+- Arduino IDE 2 mit ESP32-Boardpaket, Bibliotheken für Display, MPU-6050 und MQTT
+- Mosquitto und Node-RED auf einem Laptop
+- Tinkercad oder Fusion 360 für das Gehäuse, 3D-Drucker
+- Git für Quelltexte und Versionen
+- Multimeter und Lötkolben der Schule
+
+## Qualitätssicherung
+
+Nach jeder Stufe testen wir die zugehörigen Testfälle aus dem Projektplan (z. B. I2C-Scanner, Taster, Kippen, Akkumessung gegen Multimeter, Stromaufnahme, MQTT im Dashboard) und halten das Ergebnis im Projekttagebuch fest.
 
 ## Risiken
 
 | Risiko | Gegenmaßnahme |
 | --- | --- |
+| MPU-6050 zurzeit nicht lieferbar | Schulbestand fragen, Lieferbarkeit am Bestelltag prüfen, sonst Ersatzsensor |
 | Port von doom-nano gelingt nicht | Erst Stufe 4, Projekt ist vorher vollständig |
-| Budget reicht nicht | Vorhandene Teile nutzen, Stufe 5 notfalls weglassen |
+| Budget reicht nicht | Vorhandene Teile nutzen, Stufe 5a notfalls später |
+| Akku ohne Schutzschaltung | Nur Akku mit nachgewiesener Schutzschaltung, Abschaltung in Software |
 | Schul-WLAN blockiert MQTT | Eigener Hotspot, Broker auf dem Laptop |
 | Kein 3D-Drucker | Kontakt von Alex, sonst einfache Box |
