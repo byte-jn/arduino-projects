@@ -68,7 +68,7 @@ Muss (Stufe 1 bis 3):
 
 - Das Labyrinth-Spiel läuft auf dem Display und lässt sich über Taster und durch Kippen steuern.
 - Die Kippsteuerung ist geglättet und im Menü kalibrierbar.
-- Der Vibrationsmotor gibt bei Treffern und Spielende Rückmeldung.
+- Der Summer gibt bei Treffern und Spielende Rückmeldung, nach der Nachbestellung zusätzlich der Vibrationsmotor.
 - Punktzahlen kommen per MQTT im Dashboard an.
 
 Kann (Stufe 4 bis 6):
@@ -79,18 +79,16 @@ Kann (Stufe 4 bis 6):
 
 ## Kostenabschätzung
 
-Erlaubt sind 20 bis 30 Euro pro Team. Preise von Berrybase und Reichelt vom 14.12.2026, Einzelpositionen im [Projektplan](README.md#kostenabschätzung):
+Erlaubt sind 20 bis 30 Euro pro Team. Wir bestellen alles bei Reichelt, damit der Versand nur einmal anfällt. Preise vom 14.12.2026, Einzelpositionen in der [Bestellliste](README.md#bestellliste):
 
-| Umfang | Summe ohne Versand |
+| Position | Preis |
 | --- | --- |
-| Stufe 1 (ESP32, Display, Taster, Breadboard, Kabel) | 17,57 Euro |
-| Stufe 2 (Lage-Sensor, Vibrationsmotor, Summer, Kleinteile) | 8,47 Euro |
-| Stufe 3 und 4 | keine neuen Teile |
-| Stufe 5a (Akku, Laden, Step-up, Schalter, Widerstände) | 12,75 Euro |
-| Stufe 5b (Lochrasterplatine) | 1,32 Euro |
-| Alles | 40,11 Euro |
+| ESP32-Board, Display, 6 Taster, Stiftleiste (Stufe 1) | 16,54 Euro |
+| Lage-Sensor MPU-6050, Summer (Stufe 2) | 7,10 Euro |
+| Versand | 5,95 Euro |
+| Summe | 29,59 Euro |
 
-Alle Summen enthalten den MPU-6050 (3,25 Euro), der zurzeit nicht lieferbar ist. Dazu kommt Versand: bei zwei Shops etwa 10,90 Euro (nicht geprüft). Selbst Stufe 1 und 2 ohne Breadboard und Kabel kosten mit Versand etwa 33,64 Euro. Unter 30 Euro bleiben wir nur, wenn wir vorhandene Teile der Schule und von Alex nutzen und nur bestellen, was fehlt. Was danach noch fehlt, betrifft Stufe 5a und wird notfalls später bestellt oder durch eine USB-Powerbank ersetzt. Ob Versand und Filament zu den 30 Euro zählen, klären wir mit A. Franz.
+Breadboard und Steckkabel nehmen wir aus dem Schulbestand. Stufe 3 und 4 brauchen keine neuen Teile, bis Stufe 5a läuft das Gerät über USB. Nicht im Budget sind der Vibrationsmotor mit Ansteuerung (3,72 Euro) und Stufe 5a, für die zurzeit kein Akku mit angegebener Schutzschaltung lieferbar ist. Beides bestellen wir nach, wenn die Schule Teile stellt oder der Versand nicht zum Budget zählt. Das klären wir mit A. Franz.
 
 ## Zeitplan
 
@@ -136,7 +134,7 @@ Nach jeder Stufe testen wir die zugehörigen Testfälle aus dem Projektplan (z. 
 
 | Risiko | Gegenmaßnahme |
 | --- | --- |
-| MPU-6050 zurzeit nicht lieferbar | Schulbestand und Alex fragen, Lieferbarkeit am Bestelltag prüfen. Ersatz in den Shops nur für 19,90 Euro, notfalls Joystick |
+| MPU-6050 zurzeit nicht lieferbar | Lieferbares Modul mit Stiftleiste bei Reichelt (5,50 Euro) in der Bestellliste, Lieferbarkeit am Bestelltag prüfen |
 | Port von doom-nano gelingt nicht | Erst Stufe 4, Projekt ist vorher vollständig |
 | Budget reicht nicht | Vorhandene Teile nutzen, Stufe 5a notfalls später |
 | Akku ohne Schutzschaltung | Nur Akku mit nachgewiesener Schutzschaltung bestellen |

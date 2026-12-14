@@ -87,7 +87,7 @@ Nach jeder Stufe gibt es ein lauffähiges Gerät, das man vorzeigen kann. Stufe 
 | Stufe | Inhalt | Ergebnis | Neue Teile |
 | --- | --- | --- | --- |
 | 1. Basis | ESP32, OLED, Taster, Menü, eigenes Labyrinth-Spiel | Spiel läuft auf dem Breadboard | ESP32, OLED, Taster, Stiftleisten, Breadboard, Kabel |
-| 2. CPS-Kern | Kippsteuerung mit MPU-6050 (Glättung, Kalibrierung), Vibrationsmotor, Summer | Steuerung durch Kippen, Rückmeldung per Vibration | MPU-6050, Motor mit Transistor, Diode, Widerständen, Summer |
+| 2. CPS-Kern | Kippsteuerung mit MPU-6050 (Glättung, Kalibrierung), Vibrationsmotor, Summer | Steuerung durch Kippen, Rückmeldung per Summer, Vibration nach Nachbestellung des Motors | MPU-6050, Motor mit Transistor, Diode, Widerständen, Summer |
 | 3. Vernetzung | WLAN, MQTT, Broker, Node-RED-Dashboard | Highscores und Status im Dashboard | keine |
 | 4. Doom | doom-nano auf den ESP32 portieren, Kippsteuerung anbinden | Zweites Spiel im Doom-Stil | keine |
 | 5a. Strom | Akku, Lademodul, Step-up, Schalter, Akkumessung, auf dem Breadboard | Gerät läuft ohne USB-Kabel | Akku, Lademodul, Step-up, Schalter, Schottky-Diode, Elko, Widerstände, Kondensator |
@@ -116,7 +116,7 @@ Gleiche Bezeichnungen wie in der [Kostenabschätzung](#kostenabschätzung). Vor 
 | 1 | Breadboard 830 | | 1 | Prototyp | Für Taster zweites Breadboard oder Lochraster, falls vorhanden |
 | 1 | Jumperkabel | Set | 1 | Prototyp | |
 | 1 | MPU-6050 | MPU-6050-Modul | 2 | Kippsteuerung | Zurzeit schlecht lieferbar, siehe Risiken |
-| 1 | Vibrationsmotor 3 V | VM 0610 A 3.0, 150 mA | 2 | Rückmeldung | Bauform im Shop nicht angegeben |
+| 1 | Vibrationsmotor 3 V | VM 0610 A 3.0, 150 mA | 2 | Rückmeldung | Bauform im Shop nicht angegeben. Nicht in der Erstbestellung, siehe Bestellliste |
 | 1 | Transistor NPN | BC337-25 | 2 | Motor schalten | Pin des ESP32 nicht direkt belasten |
 | 1 | Diode 1N4148 | 1N4148 | 2 | Freilaufdiode am Motor | |
 | 1 | Widerstand 1 kOhm | Metallschicht | 2 | Basiswiderstand | |
@@ -185,25 +185,45 @@ Versand (beides nicht auf der Shopseite geprüft): Reichelt ab 5,95 Euro, Berryb
 
 Folgerungen:
 
-- Keine Variante bleibt unter 30 Euro, wenn wir alles kaufen. Es passt nur, wenn die Schule oder Alex Teile stellt. Am meisten sparen wir, wenn sie Akku (8,75 Euro), OLED (6,99 Euro), ESP32-Board (6,80 Euro) oder Vibrationsmotor (3,50 Euro) stellen. Den MPU-6050 (3,25 Euro) gibt es zurzeit nicht zu kaufen.
+- Mit allen Teilen bleibt keine Variante unter 30 Euro. Die [Bestellliste](#bestellliste) beschränkt sich deshalb auf Stufe 1 und 2 ohne Vibrationsmotor, alles bei Reichelt. Den MPU-6050 für 3,25 Euro gibt es zurzeit nicht, die Bestellliste nimmt das lieferbare Modul mit Stiftleiste für 5,50 Euro.
 - Bei A. Franz klären: Zählen Versand und Filament zu den 30 Euro? Bündelt die Schule die Bestellungen der Teams? Darf Stufe 5a später nachbestellt werden?
 - Stufe 3 und 4 brauchen keine neuen Teile. Mosquitto und Node-RED laufen auf einem Laptop.
 
-### Bestellvorschlag
+### Bestellliste
 
-Die Spalte "Vorhanden" füllen wir aus, sobald wir Schule und Alex gefragt haben. Bestellt wird nur, was dann noch fehlt.
+Ziel: unter 30 Euro einschließlich Versand, und das Gerät funktioniert für Stufe 1 bis 4. Deshalb alles bei Reichelt, dann fällt der Versand nur einmal an. Bei Berrybase fehlen zurzeit ein lieferbarer Lage-Sensor mit Stiftleiste und ein OLED mit SSD1306. Stand 14.12.2026, Preise brutto, alle Positionen auf der Produktseite geprüft und lieferbar (1 bis 2 Werktage).
 
-| Teil | Stufe | Vorhanden (Schule, Alex)? | Bestellen? |
-| --- | --- | --- | --- |
-| ESP32-Board, Stiftleisten | 1 | klären | wenn nicht vorhanden |
-| OLED 0,96" SSD1306 I2C | 1 | klären | ja, wenn nicht vorhanden |
-| Taster 6x6 mm, Breadboard, Jumperkabel | 1 | klären | nur, was fehlt |
-| MPU-6050 | 2 | klären | Lieferbarkeit am Bestelltag prüfen, sonst Ersatz (siehe Risiken) |
-| Vibrationsmotor, Transistor, Dioden, Widerstände, Kondensatoren, JST-Stecker | 2, 5a | klären | nur, was fehlt |
-| Summer passiv | 2 | klären | ja, wenn nicht vorhanden |
-| LiPo-Akku mit Schutzschaltung | 5a | klären | nur mit nachgewiesener Schutzschaltung, notfalls später |
-| Lademodul, Step-up, Schalter | 5a | klären | ja, wenn das Budget reicht |
-| Lochrasterplatine, Schrauben, Schrumpfschlauch, Filament | 5b | klären | nur, was fehlt |
+| Pos. | Artikel-Nr. | Bezeichnung | Stufe | Menge | Einzelpreis | Gesamt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | [DEBO JT ESP32](https://www.reichelt.de/de/de/shop/produkt/nodemcu_esp32_wifi-_und_bluetooth-modul-219897) | ESP32 NodeMCU (Joy-IT), Micro-USB | 1 | 1 | 7,30 | 7,30 |
+| 2 | [DEBO OLED2 0.96](https://www.reichelt.de/de/de/shop/produkt/entwicklerboards_-_display_0_96_oled-display_ssd1306-266107) | OLED 0,96", 128x64, SSD1306, I2C | 1 | 1 | 6,99 | 6,99 |
+| 3 | [DIP DTS-61K](https://www.reichelt.de/de/de/shop/produkt/kurzhubtaster_printmontage_1_schliesser_6_x_6_x_4_3_mm-360041) | Kurzhubtaster 6x6 mm | 1 | 6 | 0,25 | 1,50 |
+| 4 | [ECON SL40G1](https://www.reichelt.de/de/de/shop/produkt/stiftleiste_1_x_40_polig_gerade_rastermass_2_54_mm-404316) | Stiftleiste 1x40, 2,54 mm | 1 | 1 | 0,75 | 0,75 |
+| 5 | [DEBO SENS 3AXISH](https://www.reichelt.de/de/de/shop/produkt/entwicklerboards_-_beschleunigung_gyroskop_mit_header_mpu-60-266105) | MPU-6050 mit Stiftleiste, 3,3 bis 5 V | 2 | 1 | 5,50 | 5,50 |
+| 6 | [DEBO BUZZER P1](https://www.reichelt.de/de/de/shop/produkt/entwicklerboards_-_summer_passiv-282661) | Summer passiv | 2 | 1 | 1,60 | 1,60 |
+| | | Ware | | | | 23,64 |
+| | | Versand DHL ([Versandkosten](https://www.reichelt.de/de/de/shop/service/-12_28)) | | | | 5,95 |
+| | | **Summe** | | | | **29,59 Euro** |
+
+Hinweise zur Liste:
+
+- Ob das Joy-IT-Board 30 oder 38 Pins hat und ob die Stiftleisten eingelötet sind, steht nicht auf der Produktseite. Die [Pinbelegung](#pinbelegung) nutzt nach unserer Erfahrung nur GPIOs, die beide Varianten haben, am Board prüfen. Position 4 reicht für zwei Leisten mit 19 Pins, falls wir selbst löten müssen.
+- Taster nutzen die internen Pull-up-Widerstände, das OLED und der MPU-6050 bringen ihre I2C-Pull-ups mit. Dafür sind keine weiteren Widerstände nötig.
+- Bis Stufe 5a läuft das Gerät über USB (Laptop oder Powerbank).
+
+Vorausgesetzt aus dem Schulbestand, nicht bestellt:
+
+| Teil | Falls nicht vorhanden |
+| --- | --- |
+| Breadboard 830 und Steckkabel m/m | Reichelt BREADBOARD1 830 (3,85) und DEBO KABELSET11 (1,40). Dann 34,84 Euro mit Versand, nur im Budget, wenn der Versand nicht zählt (28,89 Euro Ware) |
+| Lötkolben und Lötzinn | ausleihen |
+| Micro-USB-Kabel | von zu Hause |
+
+Nicht in der Erstbestellung, weil das Budget nicht reicht:
+
+- Vibrationsmotor mit Ansteuerung: VM 0610 A 3.0 (3,50), BC 337-25 (0,05), 1N 4148 (0,02), Widerstände 1 kOhm (0,08) und 10 kOhm (0,07), zusammen 3,72 Euro. Mit Motor läge die Bestellung bei 33,31 Euro. Bis dahin geben Summer und Display die Rückmeldung. Nachbestellen, wenn der Versand nicht zählt oder die Schule einen Motor hat.
+- Stufe 5a: Am 14.12.2026 hat keiner der beiden Shops einen lieferbaren LiPo mit angegebener Schutzschaltung. Stufe 5a bestellen wir deshalb später als eigene Bestellung, mit Akku, Lademodul, Step-up, Schalter, 1N 5819 (0,05), Elko RAD 470/16 (0,10), Kondensator X7R-5 100N (0,05), zwei Widerständen 100 kOhm (je 0,09) und JST-PH-Stecker.
+- Stufe 5b: Lochrasterplatine, Schrauben und Filament zuerst im Schulbestand suchen.
 
 ## Pinbelegung
 
@@ -372,7 +392,7 @@ Verantwortliche sind ein Vorschlag, das Team legt sie fest. Die Wochen sind ein 
 | Nr | Arbeitspaket | Stufe | Ergebnis | Vorschlag | Zeit |
 | --- | --- | --- | --- | --- | --- |
 | AP 0 | Vorüberlegungen: Themeneingrenzung, Ausbaustufen, Kosten, [Vorueberlegungen.md](Vorueberlegungen.md), Projekt bei A. Franz vorstellen | - | Freigabe, Doku für die Bewertung | alle | vor Weihnachten |
-| AP 1 | Bestellung: Schule und Alex fragen, Bestellvorschlag ausfüllen, Bestellliste mit Datenblättern | - | Bestellliste abgegeben | Max | vor Weihnachten |
+| AP 1 | Bestellung: Schulbestand (Breadboard, Kabel, Motor) und Alex fragen, Bestellliste prüfen und mit Datenblättern abgeben | - | Bestellliste abgegeben | Max | vor Weihnachten |
 | AP 2 | Machbarkeit: doom-nano auf einem Uno testen, falls ein OLED 128x64 vorhanden ist | 4 | Einschätzung, ob Stufe 4 realistisch ist | Jannis | parallel zu AP 1, hält die Bestellung nicht auf |
 | AP 3 | Basis: Breadboard, I2C-Scanner, Taster, Menü, Labyrinth-Spiel | 1 | Spiel läuft | Jannis, Alex | Woche 1 bis 3 |
 | AP 4 | Vernetzung: WLAN, MQTT, Broker, Node-RED-Dashboard | 3 | Highscores im Dashboard | Max | Woche 2 bis 6, parallel zu AP 3 und AP 5 |
@@ -411,7 +431,7 @@ Verantwortliche sind ein Vorschlag, das Team legt sie fest. Die Wochen sind ein 
 | Bestellliste kommt zu spät | Teile fehlen zu Beginn des 2. Halbjahres | Bestellung vor Weihnachten, unabhängig vom doom-nano-Test |
 | Lizenz von doom-nano unklar | Probleme beim Veröffentlichen des Quelltexts | Nur für die Schule nutzen, im Softwarearchiv auf das Original verweisen, eigene Änderungen getrennt halten, evtl. Autor fragen |
 | Schul-WLAN blockiert MQTT | Kein Dashboard in der Präsentation | Eigener Hotspot, Broker auf Laptop |
-| Budget von 30 Euro reicht nicht | Teile fehlen | Bestellvorschlag: vorhandene Teile nutzen, nur Fehlendes bestellen, Stufe 5a notfalls später oder ohne Akku (Betrieb über USB-Powerbank) |
+| Budget von 30 Euro reicht nicht | Teile fehlen | Bestellliste ohne Vibrationsmotor, nur ein Shop, vorhandene Teile nutzen, nur Fehlendes bestellen, Stufe 5a notfalls später oder ohne Akku (Betrieb über USB-Powerbank) |
 | Akku ohne Schutzschaltung | Tiefentladung, Kurzschluss, Brandgefahr | Nur Akku mit nachgewiesener Schutzschaltung, Polarität prüfen, erst über USB testen. Der Tiefschlaf in Software ersetzt den Schutz nicht |
 | Step-up zu schwach | ESP32 startet neu, wenn WLAN sendet | Elko am 5-V-Pin, Strom und Spannung messen, WLAN nur kurz nutzen |
 | Kein 3D-Drucker | Kein Gehäuse | Kontakt von Alex, sonst Gehäuse aus Holz oder Kunststoffbox |
