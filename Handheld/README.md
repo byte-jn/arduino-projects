@@ -291,6 +291,8 @@ Versionen aller Werkzeuge und Bibliotheken notieren, die Aufgabe verlangt sie im
 | `menu.cpp/.h` | Spielauswahl, Highscores, Kalibrierung |
 | `game_doom.cpp/.h` | Port von doom-nano |
 | `game_maze.cpp/.h` | Eigenes Labyrinth-Spiel |
+| `view_serial.cpp/.h`, `view_oled.cpp/.h` | Ausgabe des Spielstands in der Konsole und auf dem OLED (Plan A) |
+| `game_mini.cpp/.h` | Minispiele (Plan B) |
 
 ### Programmablauf
 
@@ -324,6 +326,49 @@ Versionen aller Werkzeuge und Bibliotheken notieren, die Aufgabe verlangt sie im
 - Steuerung über Kippen oder Steuerkreuz, umschaltbar im Menü.
 - Vibration bei Treffer durch einen Gegner, Ton beim Einsammeln.
 - Name und Grafik selbst gestalten, nicht das Original nachbauen.
+
+### Spielideen
+
+Vier Pläne, wie wir Spiele auf dem Handheld umsetzen. "Konsole" heißt hier Textausgabe am Laptop über USB (Serial Monitor oder Terminal), "OLED" das Display des Handhelds.
+
+**Plan A: ein Spielkern, zwei Ausgaben (Stufe 1)**
+
+Die Spiellogik des Labyrinths kennt die Anzeige nicht. Zwei Ausgaben greifen auf denselben Spielstand zu:
+
+- Konsole: Spielfeld als Text (`#` Wand, `@` Spieler), Steuerung über Taster oder Tastatur (w, a, s, d).
+- OLED: dasselbe Spielfeld als Grafik, später mit Kippsteuerung.
+
+Vorteil: Wir können vor der Lieferung am Laptop anfangen und die Logik ohne Display testen. Für die Dokumentation ein Beispiel für die Trennung von Logik und Ausgabe. Nachteil: Der Serial Monitor der Arduino IDE wertet nach unserer Erfahrung keine ANSI-Steuerzeichen aus (Bild neu zeichnen, Farben). Für eine flüssige Textversion brauchen wir ein Terminal wie PuTTY. Am Werkzeug prüfen.
+
+**Plan B: Minispiel-Sammlung mit Menü (Stufe 2)**
+
+Mehrere kleine Spiele, jedes zeigt einen anderen Teil des cyberphysischen Systems:
+
+| Spiel | Ausgabe | Eingabe | Zeigt |
+| --- | --- | --- | --- |
+| Reaktionstest: Auf das Signal so schnell wie möglich drücken, Zeit in ms | Konsole und OLED | Taster | Zeitmessung, Highscore |
+| Kipp-Balance: Punkt eine Zeit lang in der Zielzone halten | Konsole (Balken) und OLED | MPU-6050 | Sensor, Glättung, Kalibrierung |
+| Ton-Gedächtnis: Tonfolge nachspielen, die jede Runde länger wird | OLED und Summer | Taster | Aktor Summer |
+| Snake | OLED | Taster, später Kippen | Spielschleife, Kollision |
+| Weltraum-Shooter: Schiff durch Kippen lenken, mit A schießen | OLED | MPU-6050 und Taster | Sensor und Grafik zusammen |
+
+Vorteil: Der Umfang lässt sich anpassen. Jedes Spiel ist für sich in wenigen Stunden fertig, bei Zeitmangel reichen zwei. Nachteil: Viele kleine Teile statt eines großen Ergebnisses, der Zusammenhang muss in der Dokumentation erklärt werden.
+
+**Plan C: vernetztes Spiel (Stufe 3, Bezug zu LF09)**
+
+Der Laptop ist Gegenspieler oder Spielleiter, die Nachrichten laufen über MQTT:
+
+- Quiz: Node-RED schickt Fragen, wir antworten mit den Tastern, die Rangliste steht im Dashboard.
+- Schiffe versenken: Handheld gegen Laptop. Das OLED zeigt das Feld, am Laptop läuft eine Textversion in der Konsole über `mosquitto_pub` und `mosquitto_sub`.
+- Pong übers Netz: Handheld gegen Browser im Dashboard.
+
+Vorteil: Die Vernetzung ist Teil des Spiels und nicht nur der Versand der Highscores. Nachteil: Im Budget ist nur ein Handheld, der Gegner ist daher immer der Laptop. Quiz und Schiffe versenken laufen in Runden, dort stört Verzögerung nicht. Bei Pong kann die Verzögerung über WLAN und Broker das Spiel ruckeln lassen, das müssen wir messen.
+
+**Plan D: 3D-Labyrinth (Stufe 4, Rückfallebene zu doom-nano)**
+
+Ein eigener, einfacher Raycaster zeigt die Gänge des Labyrinths aus Plan A in Pseudo-3D, gesteuert durch Kippen. Der Code ist von uns, es gibt also keine offene Lizenzfrage wie bei doom-nano. Nachteil: der anspruchsvollste Plan (Strahlen, Winkel, Bildrate am Display). Die Bildrate messen wir am Board.
+
+**Vorschlag:** Plan A in Stufe 1. Aus Plan B Kipp-Balance und Ton-Gedächtnis in Stufe 2, damit Sensor und Summer einzeln vorführbar sind. Aus Plan C Quiz oder Schiffe versenken in Stufe 3. Plan D in Stufe 4, falls der Port von doom-nano nicht gelingt.
 
 ### Rückmeldung
 
