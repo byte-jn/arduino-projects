@@ -21,6 +21,8 @@ Verdrahtung, MQTT-Topics, Starten und Logging stehen im [Haupt-README → Laptop
 
 ![Sensor-Uno: DHT22 und LED-Ampel auf dem Steckbrett](bilder/sensor.jpeg)
 
+![Schaltplan Sensor-Uno: DHT22 an 5V, D2 und GND, LEDs grün/gelb/rot an D11/D12/D13 über je 220 Ω nach GND](grafiken/schaltung-sensor.svg)
+
 Der Sensor-Uno liest alle 5 s einen DHT22 an D2 aus und schickt das Ergebnis als `@D` an die Brücke. Die LED-Ampel zeigt grün bis 25,0 °C, gelb über 25,0 °C und rot über 26,0 °C; bei einem Sensorfehler blinkt rot und der Uno sendet `@S` mit `sensor=error`. Bleibt die Bestätigung zweimal in Folge aus (Timeout 1 s oder `@N`), sendet er bis zum nächsten Reset nicht mehr; Messung und Ampel laufen weiter.
 
 Sketch: [Sensor.ino](../../LaptopKuehlung/Sensor/Sensor.ino) · Details: [Sensor-README](../../LaptopKuehlung/Sensor/README.md) · [Verdrahtung](../../README.md#verdrahtung)
@@ -28,6 +30,8 @@ Sketch: [Sensor.ino](../../LaptopKuehlung/Sensor/Sensor.ino) · Details: [Sensor
 ## Lüfter
 
 ![Lüfter-Uno: Relais-Modul und 12-V-Lüfter](bilder/luefter.jpeg)
+
+![Schaltplan Lüfter-Uno: Relais-Modul an 5V, D3 und GND, 12-V-Lüfter über COM/NO an eigenem 12-V-Netzteil](grafiken/schaltung-luefter.svg)
 
 Der Lüfter-Uno schaltet über ein Relais an D3 den 12-V-Lüfter. Im Modus `AUTO` (nach dem Start) geht der Lüfter ab 23,0 °C (`TEMP_ON`) an und unter 22,0 °C (`TEMP_OFF`) aus; dazwischen bleibt der Zustand. Mit `laptop/luefter/set` lässt sich der Modus auf `ON`, `OFF` oder `AUTO` stellen.
 
