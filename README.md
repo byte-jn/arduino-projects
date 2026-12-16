@@ -1,18 +1,18 @@
 # Arduino-Projekte
 
-Kurze Doku mit Fotos zu jedem Projekt: [DOKUMENTATION.md](DOKUMENTATION.md)
+Jedes Projekt hat im eigenen Ordner eine README.md mit Beschreibung, Foto und Pinbelegung. Die Links stehen in der Tabelle.
 
 ## Projekte
 
 | Projekt | Board | Beschreibung |
 |---|---|---|
-| [Reaktionszeit](Reaktionszeit/Reaktionszeit.txt) | Arduino Uno (AVR) | LED leuchtet nach 1–3 s zufällig auf, Taster stoppt die Zeit, Ausgabe in ms im Serial Monitor. |
-| [Temperatursensor](Temperatursensor/Temperatursensor.txt) | Arduino Uno (AVR) | DHT11 misst die Temperatur, Ampel-LEDs zeigen grün (bis 25 °C), gelb (über 25 °C) oder rot (über 26 °C). |
-| [AnalogeDatenauslesung](AnalogeDatenauslesung/AnalogeDatenauslesung.txt) | Arduino Uno (AVR) | Potentiometer an A3 wird ausgelesen, drei LEDs (rot, gelb, blau) zeigen je ein Drittel des Wertebereichs, Rohwert im Serial Monitor. |
-| [Wiederstandsmessen](Wiederstandsmessen/Wiederstandsmessen.txt) | Arduino Uno (AVR) | Platzhalter: schaltet bisher nur die eingebaute LED ein. |
-| [LaptopKuehlung/Sensor](LaptopKuehlung/Sensor/Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
-| [LaptopKuehlung/Luefter](LaptopKuehlung/Luefter/Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
-| [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
+| [Reaktionszeit](Reaktionszeit/README.md) | Arduino Uno (AVR) | LED leuchtet nach 1–3 s zufällig auf, Taster stoppt die Zeit, Ausgabe in ms im Serial Monitor. |
+| [Temperatursensor](Temperatursensor/README.md) | Arduino Uno (AVR) | DHT11 misst die Temperatur, Ampel-LEDs zeigen grün (bis 25 °C), gelb (über 25 °C) oder rot (über 26 °C). |
+| [AnalogeDatenauslesung](AnalogeDatenauslesung/README.md) | Arduino Uno (AVR) | Potentiometer an A3 wird ausgelesen, drei LEDs (rot, gelb, blau) zeigen je ein Drittel des Wertebereichs, Rohwert im Serial Monitor. |
+| [Wiederstandsmessen](Wiederstandsmessen/README.md) | Arduino Uno (AVR) | Strom, Spannung und Widerstand an mehreren Widerständen nachgemessen; der Sketch setzt D13 als Spannungsquelle dauerhaft auf HIGH. |
+| [LaptopKuehlung/Sensor](LaptopKuehlung/Sensor/README.md) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
+| [LaptopKuehlung/Luefter](LaptopKuehlung/Luefter/README.md) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
+| [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/README.md) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
 | [Handheld](Projektarbeit/Handheld/README.md) | ESP32 | Projektarbeit LF07 (in Planung): Handheld-Spielkonsole mit Kippsteuerung, Vibration, Akkumessung und Highscores per MQTT. Vorschläge in [Projektvorschlaege.md](Projektarbeit/Handheld/Projektvorschlaege.md). |
 
 ## Dependencies
