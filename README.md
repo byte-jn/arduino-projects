@@ -31,8 +31,9 @@ In der IDE unter **Werkzeuge → Board** „Arduino Uno“ wählen und den COM-P
 |---|---|---|---|
 | DHT sensor library (Adafruit) | 1.4.7 | Temperatursensor, LaptopKuehlung/Sensor | |
 | Adafruit Unified Sensor | 1.1.15 | Temperatursensor, LaptopKuehlung/Sensor | Abhängigkeit der DHT sensor library |
+| PubSubClient (Nick O'Leary) | 2.8 | Handheld (geplant) | MQTT-Client, wird erst mit dem ESP32 genutzt |
 
-Beide sind über **Werkzeuge → Bibliotheken verwalten** installierbar. Der Ordner `libraries/` ist per `.gitignore` vom Repository ausgeschlossen und muss auf einem neuen Rechner neu installiert werden. In `libraries/` sollen nur diese zwei Bibliotheken liegen.
+Alle drei sind über **Werkzeuge → Bibliotheken verwalten** installierbar. Der Ordner `libraries/` ist per `.gitignore` vom Repository ausgeschlossen und muss auf einem neuen Rechner neu installiert werden. In `libraries/` sollen nur diese drei Bibliotheken liegen.
 
 ### Laptop (für die Brücke)
 
