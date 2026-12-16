@@ -2,10 +2,6 @@
 
 Schaltet einen 12-V-Lüfter über ein Relais. Die Temperatur kommt per USB von der [Brücke](../Bridge/), die sie über MQTT vom [Sensor](../Sensor/) bekommt.
 
-![Lüfter-Uno: Relais-Modul und 12-V-Lüfter](WhatsApp%20Image%202026-11-11%20at%2012.45.28.jpeg)
-
-Überblick über die ganze Laptop-Kühlung (Verdrahtung, MQTT-Topics, Starten): [Haupt-README → Laptop-Kühlung](../../README.md#laptop-kühlung)
-
 ## Hardware
 
 | Bauteil | Anschluss |
@@ -22,17 +18,13 @@ Board **Arduino Uno**, Port **COM3**. Keine zusätzlichen Bibliotheken.
 
 ## Verhalten
 
-Im Modus `AUTO` (nach dem Start):
-
 | Situation | Lüfter |
 |---|---|
 | Temperatur ≥ 23,0 °C | AN |
 | Temperatur < 22,0 °C | AUS |
 | dazwischen | bleibt, wie er ist |
 | Sensor meldet `error` oder `offline` | sofort AN (Fail-safe) |
-| mehr als 60 s keine Temperatur (beim Start ab dem Einschalten gezählt) | AN (Fail-safe) |
-
-In den Modi `ON` und `OFF` gilt der manuelle Befehl, auch bei einem Sensorfehler; der Fail-safe greift dann nicht.
+| 60 s keine Temperatur | AN (Fail-safe) |
 
 ## Steuern
 
@@ -48,7 +40,7 @@ Der Lüfter-Uno meldet jede Änderung (`fan`, `mode`, `failsafe`) an die Brücke
 6121;luefter;INFO;fan;zustand=ON,grund=temp_hoch,temp=27.3,an_ab=23.0,aus_unter=22.0
 ```
 
-Der Uno prüft die Prüfsumme jedes Rahmens, die laufende Nummer nur bei Rahmen der Brücke (`H`, `T`, `S`, `C`); ein `H`-Rahmen setzt die Zählung zurück. Er meldet kaputte Rahmen (`bad_frame`, auch bei fehlenden oder ungültigen Werten), Lücken (`nr_luecke`) und Duplikate (`duplikat`).
+Der Uno prüft Prüfsumme und laufende Nummer jedes Rahmens und meldet Fehler (`bad_frame`), Lücken (`nr_luecke`) und Duplikate.
 
 ## Einstellungen
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="640" height="380" viewBox="0 0 640 380" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+
+  <text x="340" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#333333">Lüfter im Modus AUTO (Hysterese)</text>
+
+  <!-- Band 22-23 °C -->
+  <rect x="253.3" y="60" width="86.7" height="240" rx="4" ry="4" fill="#eeeeee" stroke="none"/>
+  <text x="296.7" y="285" text-anchor="middle" fill="#333333">Zustand</text>
+  <text x="296.7" y="300" text-anchor="middle" fill="#333333">bleibt</text>
+
+  <!-- Achsen -->
+  <line x1="80" y1="310" x2="610" y2="310" stroke="#555555" stroke-width="1.2" marker-end="url(#pfeil)"/>
+  <line x1="80" y1="310" x2="80" y2="50" stroke="#555555" stroke-width="1.2" marker-end="url(#pfeil)"/>
+  <text x="70" y="104" text-anchor="end" font-weight="bold" fill="#333333">AN</text>
+  <text x="70" y="264" text-anchor="end" font-weight="bold" fill="#333333">AUS</text>
+  <text x="90" y="52" fill="#333333">Lüfter</text>
+
+  <!-- x-Ticks: x = 80 + (T - 20) * 86.67 -->
+  <g stroke="#555555" stroke-width="1">
+    <line x1="80" y1="310" x2="80" y2="316"/>
+    <line x1="166.7" y1="310" x2="166.7" y2="316"/>
+    <line x1="253.3" y1="310" x2="253.3" y2="316"/>
+    <line x1="340" y1="310" x2="340" y2="316"/>
+    <line x1="426.7" y1="310" x2="426.7" y2="316"/>
+    <line x1="513.3" y1="310" x2="513.3" y2="316"/>
+  </g>
+  <g text-anchor="middle" fill="#333333">
+    <text x="80" y="332">20</text>
+    <text x="166.7" y="332">21</text>
+    <text x="253.3" y="332">22</text>
+    <text x="340" y="332">23</text>
+    <text x="426.7" y="332">24</text>
+    <text x="513.3" y="332">25</text>
+    <text x="600" y="332">26</text>
+  </g>
+  <text x="345" y="362" text-anchor="middle" fill="#333333">Temperatur in °C</text>
+
+  <!-- Kennlinie -->
+  <line x1="82" y1="260" x2="340" y2="260" stroke="#333333" stroke-width="2"/>
+  <line x1="253.3" y1="100" x2="600" y2="100" stroke="#333333" stroke-width="2"/>
+  <line x1="340" y1="260" x2="340" y2="102" stroke="#333333" stroke-width="2" marker-end="url(#pfeil)"/>
+  <line x1="253.3" y1="100" x2="253.3" y2="258" stroke="#333333" stroke-width="2" marker-end="url(#pfeil)"/>
+
+  <!-- Richtung -->
+  <line x1="110" y1="245" x2="200" y2="245" stroke="#555555" stroke-width="1.2" marker-end="url(#pfeil)"/>
+  <text x="155" y="237" text-anchor="middle" fill="#333333">steigend</text>
+  <line x1="580" y1="115" x2="490" y2="115" stroke="#555555" stroke-width="1.2" marker-end="url(#pfeil)"/>
+  <text x="535" y="133" text-anchor="middle" fill="#333333">fallend</text>
+
+  <!-- Schwellen -->
+  <text x="350" y="175" fill="#333333">AN ab 23,0 °C</text>
+  <text x="350" y="192" fill="#333333">(TEMP_ON)</text>
+  <text x="243" y="175" text-anchor="end" fill="#333333">AUS unter 22,0 °C</text>
+  <text x="243" y="192" text-anchor="end" fill="#333333">(TEMP_OFF)</text>
+</svg>

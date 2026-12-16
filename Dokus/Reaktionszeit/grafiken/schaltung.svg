@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="720" height="370" viewBox="0 0 720 370">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="370" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#333333">
+    <!-- Arduino Uno -->
+    <rect x="30" y="50" width="170" height="250" rx="8" ry="8" fill="#f5f7fa" stroke="#555555" stroke-width="1.5"/>
+    <text x="115" y="80" text-anchor="middle" font-size="15" font-weight="bold">Arduino Uno</text>
+    <text x="188" y="125" text-anchor="end">D13</text>
+    <text x="188" y="205" text-anchor="end">D12</text>
+    <text x="188" y="275" text-anchor="end">GND</text>
+
+    <g stroke="#555555" stroke-width="1.5" fill="none">
+      <!-- D13: Vorwiderstand -> LED -> GND -->
+      <line x1="200" y1="120" x2="250" y2="120"/>
+      <rect x="250" y="108" width="60" height="24" rx="3" ry="3" fill="#ffffff"/>
+      <line x1="310" y1="120" x2="420" y2="120"/>
+      <polygon points="420,105 420,135 448,120" fill="#ffffff"/>
+      <line x1="448" y1="105" x2="448" y2="135"/>
+      <line x1="436" y1="102" x2="452" y2="84" marker-end="url(#pfeil)"/>
+      <line x1="446" y1="104" x2="462" y2="86" marker-end="url(#pfeil)"/>
+      <line x1="448" y1="120" x2="640" y2="120"/>
+      <line x1="640" y1="120" x2="640" y2="285"/>
+
+      <!-- D12: Taster -> GND -->
+      <line x1="200" y1="200" x2="396" y2="200"/>
+      <circle cx="400" cy="200" r="4" fill="#ffffff"/>
+      <circle cx="460" cy="200" r="4" fill="#ffffff"/>
+      <line x1="403" y1="197" x2="456" y2="182"/>
+      <line x1="430" y1="189" x2="430" y2="170"/>
+      <line x1="420" y1="170" x2="440" y2="170"/>
+      <line x1="464" y1="200" x2="640" y2="200"/>
+
+      <!-- GND -->
+      <line x1="200" y1="270" x2="640" y2="270"/>
+      <line x1="622" y1="285" x2="658" y2="285"/>
+      <line x1="629" y1="292" x2="651" y2="292"/>
+      <line x1="636" y1="299" x2="644" y2="299"/>
+    </g>
+    <circle cx="200" cy="120" r="3" fill="#555555"/>
+    <circle cx="200" cy="200" r="3" fill="#555555"/>
+    <circle cx="200" cy="270" r="3" fill="#555555"/>
+    <circle cx="640" cy="200" r="3" fill="#555555"/>
+    <circle cx="640" cy="270" r="3" fill="#555555"/>
+
+    <text x="280" y="98" text-anchor="middle">Vorwiderstand</text>
+    <text x="280" y="152" text-anchor="middle">Wert nicht dokumentiert</text>
+    <text x="434" y="155" text-anchor="middle">LED</text>
+    <text x="430" y="228" text-anchor="middle">Taster</text>
+    <text x="664" y="296">GND</text>
+
+    <!-- Hinweis -->
+    <rect x="30" y="320" width="660" height="34" rx="8" ry="8" fill="#f5f7fa" stroke="#555555" stroke-width="1"/>
+    <text x="360" y="342" text-anchor="middle">D12 als INPUT_PULLUP: Taster offen = HIGH, gedrückt = LOW. Serial: 9600 Baud.</text>
+  </g>
+</svg>

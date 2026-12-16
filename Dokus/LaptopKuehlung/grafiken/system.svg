@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="900" height="400" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="pfeilStart" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#333333">Laptop-Kühlung: Systemübersicht</text>
+
+  <!-- Sensor-Uno -->
+  <rect x="20" y="105" width="200" height="110" rx="10" ry="10" fill="#eef4fb" stroke="#555555" stroke-width="1.2"/>
+  <text x="120" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#333333">Sensor-Uno (COM7)</text>
+  <text x="120" y="160" text-anchor="middle" fill="#333333">DHT22 an D2</text>
+  <text x="120" y="182" text-anchor="middle" fill="#333333">LED-Ampel D11–D13</text>
+
+  <!-- Laptop -->
+  <rect x="270" y="50" width="360" height="270" rx="12" ry="12" fill="#f7f7f7" stroke="#555555" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="290" y="74" font-size="14" font-weight="bold" fill="#333333">Laptop</text>
+
+  <rect x="310" y="130" width="280" height="60" rx="10" ry="10" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+  <text x="450" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#333333">bridge.py</text>
+  <text x="450" y="176" text-anchor="middle" fill="#333333">Brücke (Python)</text>
+
+  <rect x="310" y="240" width="280" height="60" rx="10" ry="10" fill="#ffffff" stroke="#555555" stroke-width="1.2"/>
+  <text x="450" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#333333">Mosquitto (Docker)</text>
+  <text x="450" y="286" text-anchor="middle" fill="#333333">127.0.0.1:1883</text>
+
+  <line x1="450" y1="192" x2="450" y2="238" stroke="#555555" stroke-width="1.2" marker-start="url(#pfeilStart)" marker-end="url(#pfeil)"/>
+  <text x="460" y="220" fill="#333333">MQTT</text>
+
+  <!-- Lüfter-Uno -->
+  <rect x="680" y="105" width="200" height="110" rx="10" ry="10" fill="#eef4fb" stroke="#555555" stroke-width="1.2"/>
+  <text x="780" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#333333">Lüfter-Uno (COM3)</text>
+  <text x="780" y="160" text-anchor="middle" fill="#333333">Relais an D3</text>
+  <text x="780" y="182" text-anchor="middle" fill="#333333">12-V-Lüfter</text>
+
+  <!-- USB -->
+  <line x1="222" y1="160" x2="308" y2="160" stroke="#555555" stroke-width="1.2" marker-start="url(#pfeilStart)" marker-end="url(#pfeil)"/>
+  <text x="265" y="150" text-anchor="middle" fill="#333333">USB</text>
+  <line x1="592" y1="160" x2="678" y2="160" stroke="#555555" stroke-width="1.2" marker-start="url(#pfeilStart)" marker-end="url(#pfeil)"/>
+  <text x="635" y="150" text-anchor="middle" fill="#333333">USB</text>
+
+  <text x="450" y="355" text-anchor="middle" fill="#333333">Zwischen den beiden Unos gibt es keine Kabel. Sie sind nur über die Brücke und MQTT verbunden.</text>
+</svg>
