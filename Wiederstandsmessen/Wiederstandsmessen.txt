@@ -1,2 +1,0 @@
-Wiederstandsmessen
-Wir haben ampere ohm und volt nachgemessen mit verschiedenen Wiederständen

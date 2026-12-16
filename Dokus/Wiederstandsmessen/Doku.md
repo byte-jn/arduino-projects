@@ -2,7 +2,7 @@
 
 Messübung: An mehreren Widerständen auf dem Steckbrett wurden Stromstärke (A), Widerstand (Ω) und Spannung (V) nachgemessen. Die Messwerte sind im Repository nicht festgehalten.
 
-![Aufbau Widerstandsmessen: Widerstände auf dem Steckbrett an D13 und GND](bilder/foto.jpeg)
+![Aufbau Widerstandsmessen: Widerstände auf dem Steckbrett an D13 und GND](../../Wiederstandsmessen/WhatsApp%20Image%202026-10-28%20at%2011.11.19.jpeg)
 
 ## Aufbau
 

@@ -9,7 +9,8 @@ Dieser Ordner ist das Sketchbook der Arduino IDE (`directories.user` in `~/.ardu
 - Jeder Ordner mit einer `.ino` ist ein Sketch. Ordnername und `.ino`-Name müssen gleich sein, sonst öffnet die IDE den Sketch nicht. Beim Umbenennen immer beides ändern und die Pfade im `README.md` mitziehen.
 - `libraries/` ist der Bibliotheksordner des Sketchbooks und per `.gitignore` ausgeschlossen. Benötigte Bibliotheken und Versionen stehen im `README.md`.
 - `**/secrets.h` ist ignoriert, Vorlagen heißen `secrets.example.h`. Beim Verschieben von Ordnern liegen ignorierte Dateien (`secrets.h`, `__pycache__`) nicht in Git und müssen von Hand mit.
-- Neues Projekt: Zeile in der Projekttabelle im `README.md` ergänzen.
+- Neues Projekt: Zeile in der Projekttabelle im `README.md` ergänzen (Spalte "Doku" verlinkt die Doku, sonst `–`).
+- Dokus der Übungsprojekte liegen gesammelt in `Dokus/<Projekt>/Doku.md`, Grafiken als SVG in `Dokus/<Projekt>/grafiken/`. Fotos bleiben im Projektordner und werden von dort verlinkt (`../../<Projekt>/...`), nicht kopiert. Die Laptop-Kühlung ist in ihren eigenen `README.md` dokumentiert, der Handheld in `Projektarbeit/Handheld/`.
 
 ## Bauen und prüfen
 

@@ -2,7 +2,7 @@
 
 Ein DHT11 misst die Temperatur. Drei LEDs zeigen sie als Ampel an. Zusätzlich gibt der Sketch den Wert etwa alle 500 ms im Serial Monitor aus (9600 Baud; neu gemessen wird laut Adafruit-Bibliothek höchstens alle 2 s, dazwischen wiederholt sich der letzte Wert), z. B. „Temperatur: 24.00 °C“.
 
-![Aufbau: DHT11 und Ampel-LEDs auf dem Steckbrett](bilder/foto.jpeg)
+![Aufbau: DHT11 und Ampel-LEDs auf dem Steckbrett](../../Temperatursensor/WhatsApp%20Image%202026-09-23%20at%2011.02.36.jpeg)
 
 ## Schaltung
 

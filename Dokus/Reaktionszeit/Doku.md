@@ -2,7 +2,7 @@
 
 Ein Reaktionsspiel: Nach einer zufälligen Wartezeit leuchtet eine LED auf, und der Spieler drückt so schnell wie möglich den Taster. Die Reaktionszeit erscheint in Millisekunden im Serial Monitor (9600 Baud).
 
-![Foto](bilder/foto.jpeg)
+![Foto](../../Reaktionszeit/WhatsApp%20Image%202026-09-16%20at%2011.10.41.jpeg)
 
 ## Schaltung
 

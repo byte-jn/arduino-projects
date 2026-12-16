@@ -2,7 +2,7 @@
 
 Der Sketch liest ein Potentiometer am Analogeingang A3 aus. Je nach Wert leuchtet eine von drei LEDs (rot, gelb, blau). Der Rohwert wird zusätzlich im Serial Monitor ausgegeben.
 
-![Aufbau: Potentiometer an A3 und drei LEDs](bilder/foto.jpeg)
+![Aufbau: Potentiometer an A3 und drei LEDs](../../AnalogeDatenauslesung/WhatsApp%20Image%202026-09-30%20at%2010.51.05.jpeg)
 
 ## Schaltung
 
