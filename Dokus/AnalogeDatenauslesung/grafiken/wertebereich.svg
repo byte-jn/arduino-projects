@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="760" height="230" viewBox="0 0 760 230">
+  <defs>
+    <clipPath id="balken">
+      <rect x="40" y="74" width="680" height="44" rx="8" ry="8"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#333333">
+    <text x="380" y="28" text-anchor="middle" font-size="15" font-weight="bold">Rohwert von analogRead(A3) und leuchtende LED</text>
+
+    <!-- Bereichsnamen -->
+    <text x="153" y="64" text-anchor="middle">LED rot: 341 Werte</text>
+    <text x="380" y="64" text-anchor="middle">LED gelb: 342 Werte</text>
+    <text x="607" y="64" text-anchor="middle">LED blau: 341 Werte</text>
+
+    <!-- Balken -->
+    <g clip-path="url(#balken)">
+      <rect x="40" y="74" width="226.4" height="44" fill="#e05545"/>
+      <rect x="266.4" y="74" width="227.2" height="44" fill="#f2c037"/>
+      <rect x="493.6" y="74" width="226.4" height="44" fill="#4a7fd4"/>
+    </g>
+    <rect x="40" y="74" width="680" height="44" rx="8" ry="8" fill="none" stroke="#555555" stroke-width="1"/>
+
+    <!-- Striche -->
+    <g stroke="#555555" stroke-width="1">
+      <line x1="40" y1="118" x2="40" y2="128"/>
+      <line x1="266.4" y1="74" x2="266.4" y2="128"/>
+      <line x1="493.6" y1="74" x2="493.6" y2="128"/>
+      <line x1="720" y1="118" x2="720" y2="128"/>
+    </g>
+
+    <!-- Rohwerte -->
+    <text x="40" y="146" text-anchor="start">0</text>
+    <text x="266.4" y="146" text-anchor="middle">340 | 341</text>
+    <text x="493.6" y="146" text-anchor="middle">682 | 683</text>
+    <text x="720" y="146" text-anchor="end">1023</text>
+
+    <!-- Spannungen -->
+    <text x="40" y="166" text-anchor="start">0 V</text>
+    <text x="266.4" y="166" text-anchor="middle">≈ 1,66 V</text>
+    <text x="493.6" y="166" text-anchor="middle">≈ 3,33 V</text>
+    <text x="720" y="166" text-anchor="end">5 V</text>
+
+    <text x="380" y="206" text-anchor="middle">Spannung = Wert × 5 V / 1023 (bei 5 V Referenz)</text>
+  </g>
+</svg>
