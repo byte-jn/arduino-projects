@@ -1,6 +1,6 @@
 # Arduino-Projekte
 
-Zu jedem Projekt gibt es im Ordner [Dokus](Dokus/) eine kurze Doku mit Foto und Grafiken (Schaltung, Ablauf, Wertebereiche).
+Zu den kleinen Übungsprojekten gibt es im Ordner [Dokus](Dokus/) eine kurze Doku mit Foto und Grafiken (Schaltung, Ablauf, Wertebereiche).
 
 ## Projekte
 
@@ -10,9 +10,9 @@ Zu jedem Projekt gibt es im Ordner [Dokus](Dokus/) eine kurze Doku mit Foto und 
 | [Temperatursensor](Temperatursensor/Temperatursensor.txt) | Arduino Uno (AVR) | DHT11 misst die Temperatur, Ampel-LEDs zeigen grün (bis 25 °C), gelb (über 25 °C) oder rot (über 26 °C). | [Doku](Dokus/Temperatursensor/Doku.md) |
 | [AnalogeDatenauslesung](AnalogeDatenauslesung/AnalogeDatenauslesung.txt) | Arduino Uno (AVR) | Potentiometer an A3 wird ausgelesen, drei LEDs (rot, gelb, blau) zeigen je ein Drittel des Wertebereichs, Rohwert im Serial Monitor. | [Doku](Dokus/AnalogeDatenauslesung/Doku.md) |
 | [Wiederstandsmessen](Wiederstandsmessen/Wiederstandsmessen.txt) | Arduino Uno (AVR) | Strom, Spannung und Widerstand an mehreren Widerständen nachgemessen, Aufbau siehe Doku. | [Doku](Dokus/Wiederstandsmessen/Doku.md) |
-| [LaptopKuehlung/Sensor](LaptopKuehlung/Sensor/Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. | [Doku](Dokus/LaptopKuehlung/Doku.md#sensor) |
-| [LaptopKuehlung/Luefter](LaptopKuehlung/Luefter/Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. | [Doku](Dokus/LaptopKuehlung/Doku.md#lüfter) |
-| [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. | [Doku](Dokus/LaptopKuehlung/Doku.md#brücke) |
+| [LaptopKuehlung/Sensor](LaptopKuehlung/Sensor/Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. | – |
+| [LaptopKuehlung/Luefter](LaptopKuehlung/Luefter/Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. | – |
+| [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. | – |
 | [Handheld](Projektarbeit/Handheld/README.md) | ESP32 | Projektarbeit LF07 (in Planung): Handheld-Spielkonsole mit Kippsteuerung, Vibration, Akkumessung und Highscores per MQTT. Vorschläge in [Projektvorschlaege.md](Projektarbeit/Handheld/Projektvorschlaege.md). | – |
 
 ## Dependencies
