@@ -1,5 +1,5 @@
 /*
-  LaptopKuehlung_Sensor – Sensor-Seite der Laptop-Kühlung (Arduino Uno)
+  Sensor.ino – Sensor-Seite der Laptop-Kühlung (Arduino Uno)
 
   Misst Temperatur und Luftfeuchte und schickt sie per USB an die Laptop-Brücke
   (LaptopKuehlung/Bridge/bridge.py). Die Brücke publiziert per MQTT und bestätigt
@@ -372,7 +372,7 @@ void logStats() {
 void logBootInfo() {
   logStart(F("INFO"), F("boot"));
   kv(F("board"), F("uno"));
-  kv(F("sketch"), F("LaptopKuehlung_Sensor"));
+  kv(F("sketch"), F("Sensor"));
   kv(F("protokoll"), (unsigned long)PROTOCOL_VERSION);
   kv(F("baud"), (unsigned long)BAUD);
   logEnd();

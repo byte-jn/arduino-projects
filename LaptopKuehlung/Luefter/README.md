@@ -1,6 +1,6 @@
-# LaptopKuehlung_Luefter
+# Lüfter der Laptop-Kühlung
 
-Schaltet einen 12-V-Lüfter über ein Relais. Die Temperatur kommt per USB von der [Brücke](../Bridge/), die sie über MQTT vom [Sensor](../LaptopKuehlung_Sensor/) bekommt.
+Schaltet einen 12-V-Lüfter über ein Relais. Die Temperatur kommt per USB von der [Brücke](../Bridge/), die sie über MQTT vom [Sensor](../Sensor/) bekommt.
 
 ## Hardware
 

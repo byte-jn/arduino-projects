@@ -1,5 +1,5 @@
 /*
-  LaptopKuehlung_Luefter – Lüfter-Seite der Laptop-Kühlung (Arduino Uno)
+  Luefter.ino – Lüfter-Seite der Laptop-Kühlung (Arduino Uno)
 
   Bekommt die Temperatur per USB von der Laptop-Brücke (LaptopKuehlung/Bridge/bridge.py),
   die sie per MQTT vom Sensor-Uno empfängt, und schaltet den Lüfter.
@@ -637,7 +637,7 @@ void handleSerial() {
 void logBootInfo() {
   logStart(F("INFO"), F("boot"));
   kv(F("board"), F("uno"));
-  kv(F("sketch"), F("LaptopKuehlung_Luefter"));
+  kv(F("sketch"), F("Luefter"));
   kv(F("protokoll"), (unsigned long)PROTOCOL_VERSION);
   kv(F("baud"), (unsigned long)BAUD);
   logEnd();

@@ -8,8 +8,8 @@
 | [Temperatursensor](Temperatursensor/Temperatursensor.txt) | Arduino Uno (AVR) | DHT11 misst die Temperatur, Ampel-LEDs zeigen grün (bis 25 °C), gelb (über 25 °C) oder rot (über 26 °C). |
 | [AnalogeDatenauslesung](AnalogeDatenauslesung/AnalogeDatenauslesung.txt) | Arduino Uno (AVR) | Potentiometer an A3 wird ausgelesen, drei LEDs (rot, gelb, blau) zeigen je ein Drittel des Wertebereichs, Rohwert im Serial Monitor. |
 | [Wiederstandsmessen](Wiederstandsmessen/Wiederstandsmessen.txt) | Arduino Uno (AVR) | Platzhalter: schaltet bisher nur die eingebaute LED ein. |
-| [LaptopKuehlung_Sensor](LaptopKuehlung/LaptopKuehlung_Sensor/LaptopKuehlung_Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
-| [LaptopKuehlung_Luefter](LaptopKuehlung/LaptopKuehlung_Luefter/LaptopKuehlung_Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
+| [LaptopKuehlung/Sensor](LaptopKuehlung/Sensor/Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
+| [LaptopKuehlung/Luefter](LaptopKuehlung/Luefter/Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
 | [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
 | [Handheld](Projektarbeit/Handheld/README.md) | ESP32 | Projektarbeit LF07 (in Planung): Handheld-Spielkonsole mit Kippsteuerung, Vibration, Akkumessung und Highscores per MQTT. Vorschläge in [Projektvorschlaege.md](Projektarbeit/Handheld/Projektvorschlaege.md). |
 
@@ -29,8 +29,8 @@ In der IDE unter **Werkzeuge → Board** „Arduino Uno“ wählen und den COM-P
 
 | Bibliothek | Version | Für | Hinweis |
 |---|---|---|---|
-| DHT sensor library (Adafruit) | 1.4.7 | Temperatursensor, LaptopKuehlung_Sensor | |
-| Adafruit Unified Sensor | 1.1.15 | Temperatursensor, LaptopKuehlung_Sensor | Abhängigkeit der DHT sensor library |
+| DHT sensor library (Adafruit) | 1.4.7 | Temperatursensor, LaptopKuehlung/Sensor | |
+| Adafruit Unified Sensor | 1.1.15 | Temperatursensor, LaptopKuehlung/Sensor | Abhängigkeit der DHT sensor library |
 
 Beide sind über **Werkzeuge → Bibliotheken verwalten** installierbar. Der Ordner `libraries/` ist per `.gitignore` vom Repository ausgeschlossen und muss auf einem neuen Rechner neu installiert werden. In `libraries/` sollen nur diese zwei Bibliotheken liegen.
 
@@ -67,7 +67,7 @@ Ablauf einer Messung:
    ```bash
    docker compose -f LaptopKuehlung/Bridge/docker-compose.yml up -d
    ```
-2. `LaptopKuehlung_Sensor` auf den Uno an **COM7** laden, `LaptopKuehlung_Luefter` auf den Uno an **COM3**.
+2. `LaptopKuehlung/Sensor` auf den Uno an **COM7** laden, `LaptopKuehlung/Luefter` auf den Uno an **COM3**.
 3. Arduino IDE schließen bzw. Serial Monitor zu (ein Port kann nur von einem Programm geöffnet werden).
 4. Brücke starten (Standard: Sensor COM7, Lüfter COM3, Broker 127.0.0.1:1883):
    ```bash

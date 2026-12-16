@@ -1,4 +1,4 @@
-# LaptopKuehlung_Sensor
+# Sensor der Laptop-Kühlung
 
 Misst alle 5 s Temperatur und Luftfeuchte und schickt sie per USB an die [Brücke](../Bridge/). Eine LED-Ampel zeigt die Temperatur direkt am Board.
 
