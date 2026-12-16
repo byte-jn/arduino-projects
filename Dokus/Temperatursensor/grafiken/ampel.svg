@@ -10,7 +10,8 @@
     <rect x="444" y="90" width="256" height="40" fill="#e05545"/>
     <rect x="60" y="90" width="640" height="40" rx="6" ry="6" fill="none" stroke="#333333" stroke-width="1"/>
     <text x="220" y="115" text-anchor="middle" font-weight="bold" fill="#222222">grün (D11)</text>
-    <text x="412" y="115" text-anchor="middle" font-weight="bold" fill="#222222">gelb</text>
+    <text x="412" y="107" text-anchor="middle" font-weight="bold" fill="#222222">gelb</text>
+    <text x="412" y="123" text-anchor="middle" font-size="11" fill="#222222">(D12)</text>
     <text x="572" y="115" text-anchor="middle" font-weight="bold" fill="#222222">rot (D13)</text>
 
     <!-- Schwellen -->
@@ -55,6 +56,6 @@
     <text x="412" y="182" text-anchor="middle">über 25,0 bis 26,0 °C</text>
     <text x="572" y="182" text-anchor="middle">über 26,0 °C</text>
 
-    <text x="380" y="225" text-anchor="middle">DHT11 liefert ganze Grad (Auflösung 1 °C): 25 °C grün, 26 °C gelb, ab 27 °C rot.</text>
+    <text x="380" y="225" text-anchor="middle">Viele DHT11 liefern nur ganze Grad: dann 25 °C grün, 26 °C gelb, ab 27 °C rot.</text>
   </g>
 </svg>

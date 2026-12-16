@@ -26,6 +26,7 @@
     <!-- Widerstand R -->
     <rect x="428" y="145" width="24" height="70" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
     <text x="418" y="185" font-size="14" font-weight="bold" text-anchor="end">R</text>
+    <text x="418" y="203" font-size="11" text-anchor="end" fill="#666666">(ein oder mehrere)</text>
 
     <!-- Strommesser in Reihe -->
     <circle cx="330" cy="120" r="22" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
@@ -40,8 +41,9 @@
     <text x="545" y="92" font-size="12" text-anchor="middle">parallel zu R</text>
 
     <!-- Annahme -->
-    <rect x="30" y="292" width="580" height="58" fill="#fff8e6" stroke="#b07a00" stroke-width="1" stroke-dasharray="5,3"/>
+    <rect x="30" y="292" width="580" height="70" fill="#fff8e6" stroke="#b07a00" stroke-width="1" stroke-dasharray="5,3"/>
     <text x="45" y="315" font-size="13" font-weight="bold">Annahme laut Foto</text>
-    <text x="45" y="337" font-size="12">Nur aus Foto und Sketch abgeleitet. Der Sketch setzt nur D13 dauerhaft auf HIGH.</text>
+    <text x="45" y="335" font-size="12">Nur aus Foto und Sketch abgeleitet. Ein Multimeter, Strom und Spannung nacheinander gemessen.</text>
+    <text x="45" y="352" font-size="12">Der Sketch setzt nur D13 dauerhaft auf HIGH.</text>
   </g>
 </svg>

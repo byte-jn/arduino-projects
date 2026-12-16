@@ -1,6 +1,6 @@
 # Temperatursensor
 
-Ein DHT11 misst die Temperatur. Drei LEDs zeigen sie als Ampel an. Zusätzlich gibt der Sketch den Wert etwa alle 500 ms im Serial Monitor aus (9600 Baud), z. B. „Temperatur: 24.00 °C“.
+Ein DHT11 misst die Temperatur. Drei LEDs zeigen sie als Ampel an. Zusätzlich gibt der Sketch den Wert etwa alle 500 ms im Serial Monitor aus (9600 Baud; neu gemessen wird laut Adafruit-Bibliothek höchstens alle 2 s, dazwischen wiederholt sich der letzte Wert), z. B. „Temperatur: 24.00 °C“.
 
 ![Aufbau: DHT11 und Ampel-LEDs auf dem Steckbrett](bilder/foto.jpeg)
 
@@ -11,7 +11,7 @@ Ein DHT11 misst die Temperatur. Drei LEDs zeigen sie als Ampel an. Zusätzlich g
 | Pin am Uno | Bauteil |
 |---|---|
 | 5V | DHT11 VCC |
-| D2 | DHT11 DATA |
+| D2 | DHT11 DATA (Modul mit eingebautem Pull-up; nackter 4-Pin-Sensor: zusätzlich 10 kΩ von DATA nach 5V) |
 | GND | DHT11 GND, LEDs |
 | D11 | LED grün (OK), über Vorwiderstand |
 | D12 | LED gelb (Warnung), über Vorwiderstand |
@@ -24,10 +24,10 @@ Ein DHT11 misst die Temperatur. Drei LEDs zeigen sie als Ampel an. Zusätzlich g
 | Temperatur | LED |
 |---|---|
 | bis 25,0 °C | grün (D11) |
-| über 25,0 °C bis 26,0 °C (`warnTemp`) | gelb (D12) |
+| über 25,0 °C (`warnTemp`) bis 26,0 °C (`badTemp`) | gelb (D12) |
 | über 26,0 °C (`badTemp`) | rot (D13) |
 
-Die Werte stehen oben im Sketch: `warnTemp = 25.0`, `badTemp = 26.0`. Der DHT11 misst in ganzen Grad. Praktisch heißt das: 25 °C grün, 26 °C gelb, ab 27 °C rot.
+Die Werte stehen oben im Sketch: `warnTemp = 25.0`, `badTemp = 26.0`. Viele DHT11 liefern nur ganze Grad; dann heißt das praktisch: 25 °C grün, 26 °C gelb, ab 27 °C rot.
 
 ## Einschränkung
 

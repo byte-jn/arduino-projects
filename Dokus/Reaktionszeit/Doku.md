@@ -30,7 +30,7 @@ Ein Reaktionsspiel: Nach einer zufälligen Wartezeit leuchtet eine LED auf, und 
 |---|---|
 | Während der Wartezeit wird der Taster nicht abgefragt, weil `delay()` blockiert; ein Fehlstart wird nicht erkannt. | Wartezeit mit `millis()` statt `delay()` abwarten, den Taster dabei abfragen und einen Druck vor dem Aufleuchten als Fehlstart melden. |
 | Wer den Taster gedrückt hält, bekommt in der nächsten Runde ca. 0 ms. | Vor jeder Runde warten, bis der Taster losgelassen ist. |
-| Der Taster wird nicht entprellt. | Auf die Flanke HIGH → LOW reagieren und Prellen ca. 20–50 ms ignorieren. |
+| Der Taster wird nicht entprellt (wirkt sich hier kaum aus, weil danach 1–3 s `delay()` folgen). | Auf die Flanke HIGH → LOW reagieren und Prellen ca. 20–50 ms ignorieren; nötig, sobald man ohne `delay()` arbeitet. |
 | `randomSeed(millis())` läuft direkt nach dem Start, daher wiederholt sich die Folge der Wartezeiten nach jedem Reset. | `randomSeed(analogRead(A0))` an einem offenen Analogpin. |
 | `start`, `end` und `diff` sind `int` (auf dem Uno 16 Bit); Reaktionszeiten über ca. 32 s werden falsch angezeigt. | Die drei Variablen als `unsigned long` deklarieren, wie `millis()` es liefert. |
 

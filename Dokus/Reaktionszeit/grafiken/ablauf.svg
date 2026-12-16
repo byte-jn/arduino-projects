@@ -26,6 +26,7 @@
       <line x1="260" y1="440" x2="260" y2="474" marker-end="url(#pfeil)"/>
       <polyline points="340,110 480,110 480,400 361,400" marker-end="url(#pfeil)"/>
       <polyline points="160,400 40,400"/>
+      <circle cx="40" cy="400" r="3" fill="#555555" stroke="none"/>
       <polyline points="260,555 260,580 40,580 40,62 258,62" marker-end="url(#pfeil)"/>
     </g>
 

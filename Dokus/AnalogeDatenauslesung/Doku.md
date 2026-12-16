@@ -39,7 +39,7 @@ Serial Monitor mit 9600 Baud. Jede Zeile hat das Format `Analog value: <Wert>`, 
 Analog value: 512
 ```
 
-Nach jeder Messung wartet der Sketch 10 ms. Zusammen mit der Zeit für die serielle Ausgabe kommt etwa alle 30 ms ein neuer Wert.
+Nach jeder Messung wartet der Sketch 10 ms. Die serielle Ausgabe einer Zeile dauert bei 9600 Baud etwa 20 ms und läuft parallel zur Pause; so kommt etwa alle 20 ms ein neuer Wert.
 
 ## Sketch
 

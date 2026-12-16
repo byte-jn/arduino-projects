@@ -81,7 +81,7 @@
     <text x="0" y="0" transform="translate(40,405) rotate(-90)" text-anchor="middle">P in W</text>
     <!-- Grenzlinie 0,25 W -->
     <line x1="90" y1="405" x2="680" y2="405" stroke="#b22222" stroke-width="1.2" stroke-dasharray="6,4"/>
-    <text x="676" y="398" text-anchor="end" fill="#b22222">Belastbarkeit Widerstand 0,25 W</text>
+    <text x="676" y="398" text-anchor="end" fill="#b22222">Belastbarkeit 1/4-W-Widerstand</text>
     <!-- Kurve P -->
     <polyline fill="none" stroke="#c0561a" stroke-width="2"
       points="90,320 125.9,348.3 156.3,368.6 182.6,383.75 226.5,405 270.5,422 306.4,433.3 363,447.5 407,456 442.9,461.7 499.5,468.75 543.5,473 579.4,475.8 609.8,477.9 636.1,479.4 680,481.5"/>
