@@ -8,9 +8,9 @@
 | [Temperatursensor](Temperatursensor/Temperatursensor.txt) | Arduino Uno (AVR) | DHT11 misst die Temperatur, Ampel-LEDs zeigen grün (bis 25 °C), gelb (über 25 °C) oder rot (über 26 °C). |
 | [AnalogeDatenauslesung](AnalogeDatenauslesung/AnalogeDatenauslesung.txt) | Arduino Uno (AVR) | Potentiometer an A3 wird ausgelesen, drei LEDs (rot, gelb, blau) zeigen je ein Drittel des Wertebereichs, Rohwert im Serial Monitor. |
 | [Wiederstandsmessen](Wiederstandsmessen/Wiederstandsmessen.txt) | Arduino Uno (AVR) | Platzhalter: schaltet bisher nur die eingebaute LED ein. |
-| [LaptopKuehlung_Sensor](LaptopKuehlung_Sensor/LaptopKuehlung_Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
-| [LaptopKuehlung_Luefter](LaptopKuehlung_Luefter/LaptopKuehlung_Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
-| [LaptopKuehlung_Bridge](LaptopKuehlung_Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
+| [LaptopKuehlung_Sensor](LaptopKuehlung/LaptopKuehlung_Sensor/LaptopKuehlung_Sensor.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Sensor: DHT22 misst alle 5 s, LED-Ampel, Daten per USB an die Brücke. |
+| [LaptopKuehlung_Luefter](LaptopKuehlung/LaptopKuehlung_Luefter/LaptopKuehlung_Luefter.ino) | Arduino Uno (AVR) | Laptop-Kühlung, Lüfter: schaltet anhand der Temperatur (Hysterese, Fail-safe), bekommt die Daten per USB von der Brücke. |
+| [LaptopKuehlung/Bridge](LaptopKuehlung/Bridge/bridge.py) | Laptop (Python + Docker) | Laptop-Kühlung, Brücke: verbindet beide Unos (USB) mit dem MQTT-Broker Mosquitto. |
 | [Handheld](Projektarbeit/Handheld/README.md) | ESP32 | Projektarbeit LF07 (in Planung): Handheld-Spielkonsole mit Kippsteuerung, Vibration, Akkumessung und Highscores per MQTT. Vorschläge in [Projektvorschlaege.md](Projektarbeit/Handheld/Projektvorschlaege.md). |
 
 ## Dependencies
@@ -39,7 +39,7 @@ Beide sind über **Werkzeuge → Bibliotheken verwalten** installierbar. Der Ord
 | Was | Version | Installation |
 |---|---|---|
 | Python | 3.11 (getestet) | |
-| paho-mqtt, pyserial | siehe [requirements.txt](LaptopKuehlung_Bridge/requirements.txt) | `python -m pip install --user -r LaptopKuehlung_Bridge/requirements.txt` |
+| paho-mqtt, pyserial | siehe [requirements.txt](LaptopKuehlung/Bridge/requirements.txt) | `python -m pip install --user -r LaptopKuehlung/Bridge/requirements.txt` |
 | Docker Desktop | | für den Broker `eclipse-mosquitto:2` |
 
 ## Laptop-Kühlung
@@ -51,7 +51,7 @@ Sensor-Uno (COM7) ──USB──┐                              ┌──USB�
   DHT22 + Ampel          ▼                              ▼          Relais + 12-V-Lüfter
                     bridge.py  ◄──── MQTT ────►  Mosquitto (Docker, 127.0.0.1:1883)
                          │
-                         └──► Konsole + CSV (LaptopKuehlung_Bridge/logs/) + laptop/log
+                         └──► Konsole + CSV (LaptopKuehlung/Bridge/logs/) + laptop/log
 ```
 
 Ablauf einer Messung:
@@ -65,13 +65,13 @@ Ablauf einer Messung:
 
 1. Docker Desktop starten, dann den Broker:
    ```bash
-   docker compose -f LaptopKuehlung_Bridge/docker-compose.yml up -d
+   docker compose -f LaptopKuehlung/Bridge/docker-compose.yml up -d
    ```
 2. `LaptopKuehlung_Sensor` auf den Uno an **COM7** laden, `LaptopKuehlung_Luefter` auf den Uno an **COM3**.
 3. Arduino IDE schließen bzw. Serial Monitor zu (ein Port kann nur von einem Programm geöffnet werden).
 4. Brücke starten (Standard: Sensor COM7, Lüfter COM3, Broker 127.0.0.1:1883):
    ```bash
-   python LaptopKuehlung_Bridge/bridge.py
+   python LaptopKuehlung/Bridge/bridge.py
    ```
    Andere Ports: `--sensor COM8 --luefter COM5`. Rohe Rahmen auf der Konsole: `--debug`. Beenden mit Strg+C.
 
@@ -176,7 +176,7 @@ Alle drei Teile loggen im gleichen Format:
 zeit_ms;geraet;level;ereignis;key=wert,key=wert
 ```
 
-`level` ist `DEBUG` (rohe Rahmen), `INFO`, `WARN` oder `ERROR`. Die Brücke setzt Datum und Uhrzeit davor und schreibt alles nach `LaptopKuehlung_Bridge/logs/laptopkuehlung_<datum>.csv` (Spalten `datum;zeit_ms;geraet;level;ereignis;details`). Beispiel:
+`level` ist `DEBUG` (rohe Rahmen), `INFO`, `WARN` oder `ERROR`. Die Brücke setzt Datum und Uhrzeit davor und schreibt alles nach `LaptopKuehlung/Bridge/logs/laptopkuehlung_<datum>.csv` (Spalten `datum;zeit_ms;geraet;level;ereignis;details`). Beispiel:
 
 ```
 2026-11-11 12:50:05;5012;sensor;INFO;send;typ=D,nr=3,link=online

@@ -1,6 +1,6 @@
 # LaptopKuehlung_Sensor
 
-Misst alle 5 s Temperatur und Luftfeuchte und schickt sie per USB an die [Brücke](../LaptopKuehlung_Bridge/). Eine LED-Ampel zeigt die Temperatur direkt am Board.
+Misst alle 5 s Temperatur und Luftfeuchte und schickt sie per USB an die [Brücke](../Bridge/). Eine LED-Ampel zeigt die Temperatur direkt am Board.
 
 ## Hardware
 

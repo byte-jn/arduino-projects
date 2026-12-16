@@ -1,6 +1,8 @@
 # MQTT-Broker für die Laptop-Kühlung.
 # Start:  docker compose up -d      Stopp:  docker compose down
 # Der Port ist nur auf dem Laptop selbst erreichbar (127.0.0.1).
+# Projektname fest, damit er nach dem Umbenennen des Ordners gleich bleibt.
+name: laptopkuehlung_bridge
 services:
   mosquitto:
     image: eclipse-mosquitto:2

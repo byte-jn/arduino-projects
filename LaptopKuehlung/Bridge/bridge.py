@@ -547,7 +547,7 @@ class Bridge:
                 time.sleep(1)
         self.log.bridge("ERROR", "abbruch", grund="broker_nicht_erreichbar", broker=target,
                         versuche=CONNECT_ATTEMPTS,
-                        hinweis="Broker starten: docker compose up -d (im Ordner LaptopKuehlung_Bridge)")
+                        hinweis="Broker starten: docker compose up -d (im Ordner LaptopKuehlung/Bridge)")
         return False
 
     # ---------- Hauptschleife ----------

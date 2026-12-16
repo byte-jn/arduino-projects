@@ -1,4 +1,4 @@
-# LaptopKuehlung_Bridge
+# Bridge der Laptop-Kühlung
 
 Verbindet die beiden Unos mit dem MQTT-Broker. Die Unos haben kein WLAN, die Brücke läuft deshalb auf dem Laptop.
 
@@ -13,7 +13,7 @@ Sensor-Uno (COM7) ─USB─► bridge.py ◄─MQTT─► Mosquitto ◄─MQTT�
 
 ## Start
 
-Im Ordner `LaptopKuehlung_Bridge`:
+Im Ordner `LaptopKuehlung/Bridge`:
 
 ```bash
 docker compose up -d

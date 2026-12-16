@@ -2,7 +2,7 @@
   LaptopKuehlung_Sensor – Sensor-Seite der Laptop-Kühlung (Arduino Uno)
 
   Misst Temperatur und Luftfeuchte und schickt sie per USB an die Laptop-Brücke
-  (LaptopKuehlung_Bridge/bridge.py). Die Brücke publiziert per MQTT und bestätigt
+  (LaptopKuehlung/Bridge/bridge.py). Die Brücke publiziert per MQTT und bestätigt
   erst, wenn der Broker die Nachricht angenommen hat.
 
   Board:  Arduino Uno (AVR)

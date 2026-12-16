@@ -1,7 +1,7 @@
 /*
   LaptopKuehlung_Luefter – Lüfter-Seite der Laptop-Kühlung (Arduino Uno)
 
-  Bekommt die Temperatur per USB von der Laptop-Brücke (LaptopKuehlung_Bridge/bridge.py),
+  Bekommt die Temperatur per USB von der Laptop-Brücke (LaptopKuehlung/Bridge/bridge.py),
   die sie per MQTT vom Sensor-Uno empfängt, und schaltet den Lüfter.
 
   Board:  Arduino Uno (AVR)
