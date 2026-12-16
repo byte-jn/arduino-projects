@@ -270,7 +270,7 @@ Kette: Akku mit Schutzschaltung -> Lademodul -> Schalter -> Step-up 5 V -> Schot
 | Bibliothek für SSD1306 (z. B. Adafruit SSD1306 oder U8g2) | Display |
 | Bibliothek für MPU-6050 (z. B. Adafruit MPU6050) | Lage-Sensor |
 | PubSubClient | MQTT-Client auf dem ESP32 |
-| Mosquitto | MQTT-Broker auf einem Laptop, Einrichtung wie in [LaptopKuehlung_Bridge](../LaptopKuehlung_Bridge/) (Docker) |
+| Mosquitto | MQTT-Broker auf einem Laptop, Einrichtung wie in [LaptopKuehlung_Bridge](../../LaptopKuehlung_Bridge/) (Docker) |
 | Node-RED mit Dashboard 2.0 | Anzeige von Highscores und Status. Das ältere Paket node-red-dashboard gilt als abgelöst (Erfahrungswert, beim Einrichten prüfen), Version festhalten |
 | Tinkercad oder Fusion 360 | Gehäuse |
 | Git | Quelltexte und Versionen für das Softwarearchiv |
