@@ -1,5 +1,7 @@
 # Arduino-Projekte
 
+Kurze Doku mit Fotos zu jedem Projekt: [DOKUMENTATION.md](DOKUMENTATION.md)
+
 ## Projekte
 
 | Projekt | Board | Beschreibung |

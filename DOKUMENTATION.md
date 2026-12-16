@@ -2,11 +2,11 @@
 
 Stand: 16.12.2026 · Beteiligt: Jannis Lauer, Alex Kornienko, Max Schmidt
 
-Diese Dokumentation beschreibt sieben kleine Arduino-Projekte aus diesem Repository: vier Einzelprojekte und die dreiteilige Laptop-Kühlung. Alle Sketches laufen auf einem Arduino Uno (AVR-Core 1.8.8); die Brücke der Laptop-Kühlung läuft in Python auf dem Laptop. Der Ordner *Projektarbeit* (Handheld) ist nicht Teil dieser Dokumentation.
+Diese Dokumentation beschreibt sieben kleine Arduino-Projekte aus diesem Repository: vier Einzelprojekte und die dreiteilige Laptop-Kühlung. Alle Sketches laufen auf einem Arduino Uno (AVR-Core 1.8.8); die Brücke der Laptop-Kühlung läuft in Python auf dem Laptop. Der Ordner *Projektarbeit* (Handheld) ist nicht Teil dieser Dokumentation. Betrieb, Verdrahtung und Protokoll der Laptop-Kühlung stehen ausführlich im [README](README.md#laptop-kühlung).
 
 ## Projektübersicht
 
-Die Projekte sind in der Reihenfolge aufgeführt, in der sie entstanden sind (Datum laut Foto).
+Die Projekte sind in der Reihenfolge aufgeführt, in der sie entstanden sind (Datum laut Dateiname des Fotos).
 
 | Projekt | Datum | Board | Bauteile | Kurzbeschreibung |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,15 @@ Ein Reaktionsspiel: Nach einer zufälligen Wartezeit von 1–3 s (genau 1000–2
 1. LED aus: `loop()` wartet `random(1000, 3000)` ms, merkt sich `millis()` als Startzeit und schaltet die LED ein.
 2. Taster gedrückt: Die Differenz zur Startzeit wird als „<n> ms“ ausgegeben, die LED geht aus, die nächste Runde beginnt.
 
-Einschränkungen: Während der Wartezeit wird der Taster nicht abgefragt, weil `delay()` blockiert; ein Fehlstart wird also nicht erkannt, und wer den Taster gedrückt hält, bekommt ca. 0 ms. Der Taster wird nicht entprellt. Da `randomSeed(millis())` direkt nach dem Start läuft, wiederholt sich die Folge der Wartezeiten nach jedem Reset. Die Zeitvariablen sind `int` statt `unsigned long`.
+**Einschränkungen und wie man es besser machen würde**
+
+| Einschränkung | Besser |
+| --- | --- |
+| Während der Wartezeit wird der Taster nicht abgefragt, weil `delay()` blockiert; ein Fehlstart wird nicht erkannt. | Wartezeit mit `millis()` statt `delay()` abwarten, den Taster dabei abfragen und einen Druck vor dem Aufleuchten als Fehlstart melden. |
+| Wer den Taster gedrückt hält, bekommt in der nächsten Runde ca. 0 ms. | Vor jeder Runde warten, bis der Taster losgelassen ist. |
+| Der Taster wird nicht entprellt. | Auf die Flanke HIGH → LOW reagieren und Prellen ca. 20–50 ms ignorieren. |
+| `randomSeed(millis())` läuft direkt nach dem Start, daher wiederholt sich die Folge der Wartezeiten nach jedem Reset. | `randomSeed(analogRead(A0))` an einem offenen Analogpin. |
+| Die Zeitvariablen sind `int`; auf dem Uno sind das nur 16 Bit. | `start`, `end` und `diff` als `unsigned long` deklarieren, wie `millis()` es liefert. |
 
 Sketch: [Reaktionszeit.ino](Reaktionszeit/Reaktionszeit.ino)
 
@@ -72,7 +80,7 @@ Ein DHT11 misst die Temperatur, drei LEDs zeigen sie als Ampel an. Zusätzlich e
 | über 25 °C (`warnTemp`) | gelb |
 | über 26 °C (`badTemp`) | rot |
 
-Ein Sensorfehler wird nicht abgefangen: Der Serial Monitor zeigt dann „nan“, und die grüne LED leuchtet, als wäre alles in Ordnung.
+**Einschränkung:** Ein Sensorfehler wird nicht abgefangen. Der Serial Monitor zeigt dann „nan“, und die grüne LED leuchtet, als wäre alles in Ordnung. **Besser:** den Messwert mit `isnan(currentTemp)` prüfen und einen Fehler anzeigen, z. B. mit blinkender roter LED wie beim Sensor der Laptop-Kühlung.
 
 Bibliotheken: *DHT sensor library* (Adafruit, 1.4.7) und *Adafruit Unified Sensor* (1.1.15).
 
@@ -103,27 +111,21 @@ Sketch: [AnalogeDatenauslesung.ino](AnalogeDatenauslesung/AnalogeDatenauslesung.
 
 ## 4. Wiederstandsmessen
 
-In diesem Versuch wurden Stromstärke (A), Widerstand (Ω) und Spannung (V) an verschiedenen Widerständen auf dem Steckbrett mit einem Multimeter nachgemessen. Der Uno dient dabei als Spannungsquelle: Die Messschaltung hängt an D13 und GND, und der Sketch setzt `LED_BUILTIN` (beim Uno D13) dauerhaft auf HIGH (≈ 5 V, belastbar mit etwa 20 mA).
+In diesem Versuch wurden Stromstärke (A), Widerstand (Ω) und Spannung (V) an verschiedenen Widerständen auf dem Steckbrett nachgemessen. Die Messwerte sind im Repository nicht festgehalten.
 
 ![Aufbau Widerstandsmessen: Widerstände auf dem Steckbrett an D13 und GND](Wiederstandsmessen/WhatsApp%20Image%202026-10-28%20at%2011.11.19.jpeg)
 
-Mehr macht der Sketch nicht; er schaltet nur Pin 13 (die eingebaute LED) ein. Die Messwerte selbst sind im Repository nicht festgehalten.
+**Annahme (nur aus Foto und Sketch abgeleitet, nicht in der Projektbeschreibung):** Gemessen wurde mit einem Multimeter, und der Uno dient als Spannungsquelle. Die Messschaltung hängt an D13 und GND, und der Sketch setzt `LED_BUILTIN` (beim Uno D13) dauerhaft auf HIGH (≈ 5 V). Mehr macht der Sketch nicht.
 
-Der Widerstand lässt sich aus den Messwerten mit dem ohmschen Gesetz nachrechnen und mit der Multimeter-Messung vergleichen: **R = U / I**
-
-Messtabelle zum Eintragen (auf dem Foto sind drei Widerstände aufgebaut):
-
-| Widerstand | Nennwert laut Farbcode (Ω) | gemessen (Ω) | Spannung U (V) | Strom I (mA) | berechnet U/I (Ω) |
-| --- | --- | --- | --- | --- | --- |
-| R1 |  |  |  |  |  |
-| R2 |  |  |  |  |  |
-| R3 |  |  |  |  |  |
+**Hinweis:** Ein I/O-Pin verträgt dauerhaft nur etwa 20 mA. Nach R = U / I fließen bei 5 V unter ca. 250 Ω mehr als 20 mA. Kleinere Widerstände deshalb nicht direkt zwischen D13 und GND schalten, sondern einen Vorwiderstand in Reihe nehmen oder 5V-Pin und GND als Quelle nutzen.
 
 Sketch: [Wiederstandsmessen.ino](Wiederstandsmessen/Wiederstandsmessen.ino)
 
 ## 5. Laptop-Kühlung
 
 Ein Sensor-Uno misst die Temperatur am Laptop, ein zweiter Uno schaltet daraufhin einen 12-V-Lüfter. Da der Uno kein WLAN hat, hängen beide per USB am Laptop; die Python-Brücke verbindet sie über den MQTT-Broker Mosquitto. Zwischen den beiden Unos gibt es keine Kabel.
+
+Dieser Abschnitt gibt nur den Überblick. Verdrahtung, Start, Protokoll, alle MQTT-Topics und Logging stehen im [README](README.md#laptop-kühlung).
 
 ```
                          ┌──────────── Laptop ────────────┐
@@ -142,70 +144,27 @@ Sensor-Uno (COM7) ──USB──┤► bridge.py ◄──USB──────
 3. Die Brücke bekommt den Wert vom Broker zurück und schickt ihn als `@T`-Rahmen (mit Luftfeuchte, falls bekannt) an den Lüfter-Uno. Sensorstatus und Befehle leitet sie als `@S` bzw. `@C` weiter; alte (retained) Werte verwirft sie.
 4. Der Lüfter-Uno bestätigt, regelt und meldet seinen Zustand; die Brücke publiziert ihn nach `laptop/luefter/...`.
 
-Jeder Rahmen trägt eine laufende Nummer und eine XOR-Prüfsumme. Alle drei Teile loggen im Format `zeit_ms;geraet;level;ereignis;details`; die Brücke schreibt alles zusätzlich in eine CSV-Datei pro Tag.
-
 ### 5.1 Sensor
 
-Der Sensor-Uno (Standard-Port COM7) misst alle 5 s Temperatur und Luftfeuchte mit einem DHT22 und zeigt die Temperatur zusätzlich als LED-Ampel an. Bleiben 2 Nachrichten in Folge unbestätigt (Timeout nach 1 s oder Ablehnung), gilt die Verbindung als offline: Bis zum nächsten Reset des Uno wird nichts mehr gesendet. Den Reset löst die Brücke bei ihrem Neustart automatisch aus. Messung, Log und Ampel laufen weiter.
+Der Sensor-Uno misst alle 5 s Temperatur und Luftfeuchte mit einem DHT22 und zeigt die Temperatur zusätzlich als LED-Ampel an; bei einem Sensorfehler blinkt Rot. Bleiben 2 Nachrichten in Folge unbestätigt (Timeout nach 1 s oder Ablehnung), sendet er bis zum nächsten Reset nichts mehr; den Reset löst die Brücke bei ihrem Neustart aus. Messung, Log und Ampel laufen weiter.
 
 ![Sensor-Uno: DHT22 und LED-Ampel auf dem Steckbrett](LaptopKuehlung/Sensor/WhatsApp%20Image%202026-11-11%20at%2012.45.18.jpeg)
 
-| Bauteil | Anschluss |
-| --- | --- |
-| DHT22-Modul | `+` an 5V, `OUT` an D2, `−` an GND |
-| LED rot / gelb / grün | D13 / D12 / D11, je ca. 220 Ω |
-
-| LED | Bedeutung |
-| --- | --- |
-| grün | ≤ 25,0 °C |
-| gelb | > 25,0 °C |
-| rot | > 26,0 °C |
-| rot blinkt | Sensorfehler (DHT22 liefert keine Temperatur); statt Messwerten geht sensor=error an die Brücke |
-
-Sketch: [Sensor.ino](LaptopKuehlung/Sensor/Sensor.ino)
+Verdrahtung und LED-Bedeutung: [README → Verdrahtung](README.md#verdrahtung) · Sketch: [Sensor.ino](LaptopKuehlung/Sensor/Sensor.ino)
 
 ### 5.2 Lüfter
 
-Der Lüfter-Uno (Standard-Port COM3) schaltet einen 12-V-Lüfter über ein Relais. Im Modus AUTO regelt er mit Hysterese und schaltet im Zweifel ein (Fail-safe). In den Modi ON und OFF gilt der manuelle Befehl, auch bei einem Sensorfehler.
+Der Lüfter-Uno schaltet einen 12-V-Lüfter über ein Relais an D3. Im Modus AUTO regelt er mit Hysterese (AN ab 23,0 °C, AUS unter 22,0 °C) und schaltet bei Sensorfehler oder 60 s ohne Temperatur ein (Fail-safe). In den Modi ON und OFF gilt der manuelle Befehl, auch bei einem Sensorfehler; der Fail-safe greift dann nicht.
 
 ![Lüfter-Uno: Relais-Modul und 12-V-Lüfter](LaptopKuehlung/Luefter/WhatsApp%20Image%202026-11-11%20at%2012.45.28.jpeg)
 
-| Bauteil | Anschluss |
-| --- | --- |
-| Relais-Modul (High Level Trigger) | `IN` an D3, `VCC` an 5V, `GND` an GND |
-| 12-V-Lüfter | über den Relais-Kontakt (`COM`/`NO`) an eigene 12-V-Versorgung |
-
-| Situation | Lüfter |
-| --- | --- |
-| Temperatur ≥ 23,0 °C | AN |
-| Temperatur < 22,0 °C | AUS |
-| dazwischen | bleibt, wie er ist |
-| Sensor meldet `error` oder `offline` | sofort AN (Fail-safe, nur AUTO) |
-| über 60 s keine Temperatur (beim Start ab Einschalten) | AN (Fail-safe, nur AUTO) |
-
-Manuell steuerbar über das MQTT-Topic `laptop/luefter/set` (`ON`, `OFF`, `AUTO`) oder ohne Brücke im Serial Monitor (115200 Baud).
-
-Sketch: [Luefter.ino](LaptopKuehlung/Luefter/Luefter.ino)
+Verdrahtung: [README → Verdrahtung](README.md#verdrahtung) · Steuerung: [README → Verhalten des Lüfters](README.md#verhalten-des-lüfters) · Sketch: [Luefter.ino](LaptopKuehlung/Luefter/Luefter.ino)
 
 ### 5.3 Brücke
 
-Die Brücke ([bridge.py](LaptopKuehlung/Bridge/bridge.py), Python 3.11 mit paho-mqtt und pyserial) läuft auf dem Laptop; der Broker `eclipse-mosquitto:2` läuft in Docker auf 127.0.0.1:1883. Beim Start prüft sie WLAN (nur unter Windows), COM-Ports und Broker; ist der Broker nach 2 Versuchen nicht erreichbar, beendet sie sich.
+Die Brücke ([bridge.py](LaptopKuehlung/Bridge/bridge.py)) läuft auf dem Laptop, liest beide USB-Ports und spricht mit dem Broker `eclipse-mosquitto:2` in Docker auf 127.0.0.1:1883. Sie loggt alles auf die Konsole und in eine CSV-Datei pro Tag.
 
-| Topic | Inhalt |
-| --- | --- |
-| `laptop/temperatur`, `laptop/luftfeuchte` | Messwerte |
-| `laptop/sensor/status` | `ok`, `error` oder `offline` |
-| `laptop/luefter/set` | Befehl `ON`, `OFF`, `AUTO` |
-| `laptop/luefter/status`, `/mode`, `/failsafe` | Zustand des Lüfters |
-| `laptop/bridge/status` | `online` / `offline` |
-| `laptop/log` | jede Log-Zeile als JSON |
-
-**Starten**
-
-1. Docker Desktop starten, dann den Broker: `docker compose -f LaptopKuehlung/Bridge/docker-compose.yml up -d`
-2. `Sensor` auf den Uno an COM7 laden, `Luefter` auf den Uno an COM3.
-3. Arduino IDE bzw. Serial Monitor schließen (ein Port kann nur von einem Programm geöffnet werden).
-4. Brücke starten: `python LaptopKuehlung/Bridge/bridge.py`
+Start, MQTT-Topics und Logging: [README → Starten](README.md#starten), [MQTT-Topics](README.md#mqtt-topics), [Logging](README.md#logging)
 
 ## Quellen
 
